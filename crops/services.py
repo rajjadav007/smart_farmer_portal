@@ -23,6 +23,7 @@ from utils.validators import (
 AREA_UNITS = ("acre", "hectare")
 CROP_STATUSES = ("planned", "growing", "near_harvest", "harvested", "failed")
 ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+ALLOWED_IMAGE_CONTENT_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
 MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
 
 
@@ -31,6 +32,9 @@ def save_crop_image(uploaded_file) -> str:
     ext = os.path.splitext(uploaded_file.name)[1].lower()
     if ext not in ALLOWED_IMAGE_EXTENSIONS:
         raise ValueError("Crop image must be a JPG, PNG, or WEBP file.")
+    content_type = getattr(uploaded_file, "content_type", None)
+    if content_type and content_type.lower() not in ALLOWED_IMAGE_CONTENT_TYPES:
+        raise ValueError("Crop image must be a valid JPG, PNG, or WEBP image.")
     if uploaded_file.size > MAX_IMAGE_SIZE_BYTES:
         raise ValueError("Crop image size must not exceed 5 MB.")
     filename = f"crops/{uuid.uuid4().hex}{ext}"
