@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}403 Forbidden | Smart Farmer Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card sfp-card shadow-sm text-center p-4">
+            <div class="card-body">
+                <div class="text-danger mb-3">
+                    <i class="bi bi-shield-exclamation display-3"></i>
+                </div>
+                <h1 class="h3 fw-bold text-danger mb-2">403 - Access Denied</h1>
+                <p class="text-muted mb-4">
+                    You do not have permission to access this page with your current role
+                    {% if current_user.role %}(<span class="fw-semibold text-uppercase">{{ current_user.role }}</span>){% endif %}.
+                </p>
+                <div class="d-flex justify-content-center gap-2">
+                    {% if current_user.role == "farmer" %}
+                        <a href="{% url 'dashboard:farmer_dashboard' %}" class="btn btn-success">Go to Farmer Dashboard</a>
+                    {% elif current_user.role == "officer" %}
+                        <a href="{% url 'dashboard:officer_dashboard' %}" class="btn btn-success">Go to Officer Dashboard</a>
+                    {% elif current_user.role == "admin" %}
+                        <a href="{% url 'dashboard:admin_dashboard' %}" class="btn btn-success">Go to Admin Dashboard</a>
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}" class="btn btn-success">Go to Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

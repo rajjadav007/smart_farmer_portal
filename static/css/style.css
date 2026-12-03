@@ -1,0 +1,51 @@
+/* Styles for Smart Farmer Support and Crop Advisory Portal */
+
+:root {
+    --sfp-primary: #198754;
+    --sfp-primary-dark: #146c43;
+    --sfp-bg-soft: #f4f8f5;
+    --sfp-card-border: #dce8df;
+}
+
+body {
+    background-color: var(--sfp-bg-soft);
+    color: #1f2933;
+}
+
+.sfp-card {
+    border: 1px solid var(--sfp-card-border);
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+}
+
+.sfp-card-header {
+    background-color: #edf7f1;
+    border-bottom: 1px solid var(--sfp-card-border);
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+.btn-success {
+    background-color: var(--sfp-primary);
+    border-color: var(--sfp-primary);
+}
+
+.btn-success:hover {
+    background-color: var(--sfp-primary-dark);
+    border-color: var(--sfp-primary-dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #75b798;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+}
+
+.sfp-stat-card {
+    border-left: 4px solid var(--sfp-primary);
+}
+
+.sfp-sidebar .list-group-item-action:hover:not(.active) {
+    background-color: #edf7f1;
+    color: var(--sfp-primary-dark);
+}

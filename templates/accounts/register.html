@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Farmer Registration | Smart Farmer Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card sfp-card shadow-sm">
+            <div class="card-header sfp-card-header py-3">
+                <h1 class="h4 mb-1 text-success fw-bold">
+                    <i class="bi bi-person-plus me-2"></i><span data-i18n="register_heading">Farmer Registration</span>
+                </h1>
+                <p class="text-muted small mb-0">Create your Smart Farmer Portal account</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" action="{% url 'accounts:register' %}" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="full_name" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.full_name|default:'' }}" required>
+                            <div class="invalid-feedback">Full name is required.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ form_data.email|default:'' }}" required>
+                            <div class="invalid-feedback">Please provide a valid email address.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="password" class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="password" name="password" minlength="8" required>
+                                <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Toggle password visibility">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <div class="invalid-feedback">Minimum 8 characters with at least 1 letter and 1 number.</div>
+                            </div>
+                            <div class="form-text">At least 8 characters, including a letter and a number.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="confirm_password" class="form-label fw-semibold">Confirm Password <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="8" required>
+                                <button class="btn btn-outline-secondary" type="button" data-toggle-password="confirm_password" aria-label="Toggle confirm password visibility">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <div class="invalid-feedback">Passwords must match.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="mobile" class="form-label fw-semibold">Mobile Number <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="mobile" name="mobile" pattern="[0-9]{10}" value="{{ form_data.mobile|default:'' }}" placeholder="10-digit mobile number" required>
+                            <div class="invalid-feedback">Enter a valid 10-digit mobile number.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="village" class="form-label fw-semibold">Village <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="village" name="village" value="{{ form_data.village|default:'' }}" required>
+                            <div class="invalid-feedback">Village is required.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="district" class="form-label fw-semibold">District <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="district" name="district" value="{{ form_data.district|default:'' }}" required>
+                            <div class="invalid-feedback">District is required.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="state" class="form-label fw-semibold">State <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="state" name="state" value="{{ form_data.state|default:'' }}" required>
+                            <div class="invalid-feedback">State is required.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="land_area" class="form-label fw-semibold">Total Land Area <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" min="0.01" class="form-control" id="land_area" name="land_area" value="{{ form_data.land_area|default:'' }}" required>
+                            <div class="invalid-feedback">Enter a valid positive land area.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="land_unit" class="form-label fw-semibold">Land Measurement Unit <span class="text-danger">*</span></label>
+                            <select class="form-select" id="land_unit" name="land_unit" required>
+                                <option value="">Select unit...</option>
+                                <option value="acre" {% if form_data.land_unit == "acre" %}selected{% endif %}>Acre</option>
+                                <option value="hectare" {% if form_data.land_unit == "hectare" %}selected{% endif %}>Hectare</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a land unit.</div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between align-items-md-center mt-4">
+                        <a href="{% url 'accounts:login' %}" class="text-success text-decoration-none small fw-semibold">
+                            Already registered? Login here
+                        </a>
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="bi bi-check-circle me-1"></i>Register as Farmer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

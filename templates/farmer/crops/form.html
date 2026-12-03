@@ -1,0 +1,80 @@
+{% extends "farmer/base_farmer.html" %}
+
+{% block title %}{% if is_edit %}Edit Crop{% else %}Add Crop{% endif %} | Smart Farmer Portal{% endblock %}
+
+{% block farmer_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-flower2 me-2"></i>{% if is_edit %}Edit Crop{% else %}Add New Crop{% endif %}
+        </h1>
+        <a href="{% url 'crops:list' %}" class="btn btn-outline-secondary btn-sm">Back to Crops</a>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="crop_name" class="form-label fw-semibold">Crop Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="crop_name" name="crop_name" value="{{ form_data.crop_name|default:'' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="variety" class="form-label fw-semibold">Crop Variety <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="variety" name="variety" value="{{ form_data.variety|default:'' }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="cultivated_area" class="form-label fw-semibold">Cultivated Area <span class="text-danger">*</span></label>
+                    <input type="number" step="0.01" min="0.01" class="form-control" id="cultivated_area" name="cultivated_area" value="{{ form_data.cultivated_area|default:'' }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="area_unit" class="form-label fw-semibold">Area Unit <span class="text-danger">*</span></label>
+                    <select class="form-select" id="area_unit" name="area_unit" required>
+                        {% for unit in area_units %}
+                            <option value="{{ unit }}" {% if form_data.area_unit == unit %}selected{% endif %}>{{ unit|title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="season" class="form-label fw-semibold">Season <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="season" name="season" value="{{ form_data.season|default:'' }}" placeholder="e.g., Kharif, Rabi, Summer" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="sowing_date" class="form-label fw-semibold">Sowing Date <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="sowing_date" name="sowing_date" value="{{ form_data.sowing_date|default:'' }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="expected_harvest_date" class="form-label fw-semibold">Expected Harvest Date <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="expected_harvest_date" name="expected_harvest_date" value="{{ form_data.expected_harvest_date|default:'' }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="actual_harvest_date" class="form-label fw-semibold">Actual Harvest Date (Optional)</label>
+                    <input type="date" class="form-control" id="actual_harvest_date" name="actual_harvest_date" value="{{ form_data.actual_harvest_date|default:'' }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="status" class="form-label fw-semibold">Crop Status <span class="text-danger">*</span></label>
+                    <select class="form-select" id="status" name="status" required>
+                        {% for val, label in status_choices %}
+                            <option value="{{ val }}" {% if form_data.status == val %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="image" class="form-label fw-semibold">Crop Image (Optional)</label>
+                    <input type="file" class="form-control" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
+                    <div class="form-text">JPG, PNG, or WEBP up to 5 MB.</div>
+                </div>
+                <div class="col-12">
+                    <label for="description" class="form-label fw-semibold">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3">{{ form_data.description|default:'' }}</textarea>
+                </div>
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <a href="{% url 'crops:list' %}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-lg me-1"></i>{% if is_edit %}Update Crop{% else %}Save Crop{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

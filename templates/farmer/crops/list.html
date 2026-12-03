@@ -1,0 +1,61 @@
+{% extends "farmer/base_farmer.html" %}
+
+{% block title %}My Crops | Smart Farmer Portal{% endblock %}
+
+{% block farmer_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-flower2 me-2"></i>My Crops
+        </h1>
+        <a href="{% url 'crops:add' %}" class="btn btn-success btn-sm">
+            <i class="bi bi-plus-circle me-1"></i>Add New Crop
+        </a>
+    </div>
+    <div class="card-body p-0">
+        {% if crops %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Crop</th>
+                            <th>Variety</th>
+                            <th>Area</th>
+                            <th>Season</th>
+                            <th>Sowing Date</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for crop in crops %}
+                            <tr>
+                                <td class="fw-semibold">{{ crop.crop_name }}</td>
+                                <td>{{ crop.variety }}</td>
+                                <td>{{ crop.cultivated_area }} {{ crop.area_unit|title }}</td>
+                                <td>{{ crop.season }}</td>
+                                <td>{{ crop.sowing_date|date:"d M Y" }}</td>
+                                <td>
+                                    <span class="badge bg-success-subtle text-success text-capitalize">
+                                        {{ crop.status|cut:"_" }}
+                                    </span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'crops:detail' crop.id %}" class="btn btn-outline-success btn-sm">View</a>
+                                    <a href="{% url 'crops:edit' crop.id %}" class="btn btn-outline-primary btn-sm">Edit</a>
+                                    <a href="{% url 'crops:delete' crop.id %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-5 text-center text-muted">
+                <p class="mb-3">You have not added any crops yet.</p>
+                <a href="{% url 'crops:add' %}" class="btn btn-success">Add Your First Crop</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

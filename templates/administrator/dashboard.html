@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Dashboard | Smart Farmer Portal{% endblock %}
+
+{% block content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h4 mb-0 text-success fw-bold">
+            <i class="bi bi-gear-wide-connected me-2"></i><span data-i18n="admin_dashboard">Administrator Dashboard</span>
+        </h1>
+        <span class="badge bg-success text-uppercase">{{ current_user.role }}</span>
+    </div>
+    <div class="card-body p-4">
+        <h2 class="h5 fw-semibold">Welcome, {{ current_user.full_name }}!</h2>
+        <p class="text-muted">
+            You are signed in as <strong>Administrator</strong> ({{ current_user.email }}).
+            Full portal administration modules will be available here soon.
+        </p>
+        <a href="{% url 'accounts:create_officer' %}" class="btn btn-success">
+            <i class="bi bi-person-plus me-1"></i>Create Officer / Admin Account
+        </a>
+    </div>
+</div>
+{% endblock %}

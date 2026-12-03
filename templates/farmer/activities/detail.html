@@ -1,0 +1,40 @@
+{% extends "farmer/base_farmer.html" %}
+
+{% block title %}{{ activity.activity_name }} | Smart Farmer Portal{% endblock %}
+
+{% block farmer_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-calendar2-check me-2"></i>{{ activity.activity_name }}
+        </h1>
+        <div class="d-flex gap-2">
+            <a href="{% url 'activities:edit' activity.id %}" class="btn btn-outline-primary btn-sm">Edit</a>
+            <a href="{% url 'activities:delete' activity.id %}" class="btn btn-outline-danger btn-sm">Delete</a>
+            <a href="{% url 'activities:list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-4 text-muted">Crop</dt>
+            <dd class="col-sm-8 fw-semibold">{{ activity.crop_name }}</dd>
+            <dt class="col-sm-4 text-muted">Activity Type</dt>
+            <dd class="col-sm-8 text-capitalize">{{ activity.activity_type|cut:"_" }}</dd>
+            <dt class="col-sm-4 text-muted">Activity Date</dt>
+            <dd class="col-sm-8">{{ activity.activity_date|date:"d M Y" }}</dd>
+            <dt class="col-sm-4 text-muted">Quantity</dt>
+            <dd class="col-sm-8">
+                {% if activity.quantity != None %}
+                    {{ activity.quantity }} {{ activity.quantity_unit|default:"" }}
+                {% else %}
+                    -
+                {% endif %}
+            </dd>
+            <dt class="col-sm-4 text-muted">Product Details</dt>
+            <dd class="col-sm-8">{{ activity.product_details|default:"-" }}</dd>
+            <dt class="col-sm-4 text-muted">Description</dt>
+            <dd class="col-sm-8">{{ activity.description|default:"No description provided." }}</dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

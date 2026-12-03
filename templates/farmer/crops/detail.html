@@ -1,0 +1,49 @@
+{% extends "farmer/base_farmer.html" %}
+
+{% block title %}{{ crop.crop_name }} | Smart Farmer Portal{% endblock %}
+
+{% block farmer_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-flower2 me-2"></i>{{ crop.crop_name }} ({{ crop.variety }})
+        </h1>
+        <div class="d-flex gap-2">
+            <a href="{% url 'crops:edit' crop.id %}" class="btn btn-outline-primary btn-sm">Edit</a>
+            <a href="{% url 'crops:delete' crop.id %}" class="btn btn-outline-danger btn-sm">Delete</a>
+            <a href="{% url 'crops:list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-4">
+            {% if crop.image %}
+                <div class="col-md-4">
+                    <img src="{{ MEDIA_URL }}{{ crop.image }}" alt="{{ crop.crop_name }}" class="img-fluid rounded border">
+                </div>
+            {% endif %}
+            <div class="{% if crop.image %}col-md-8{% else %}col-12{% endif %}">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Crop Name</dt>
+                    <dd class="col-sm-8 fw-semibold">{{ crop.crop_name }}</dd>
+                    <dt class="col-sm-4 text-muted">Variety</dt>
+                    <dd class="col-sm-8">{{ crop.variety }}</dd>
+                    <dt class="col-sm-4 text-muted">Cultivated Area</dt>
+                    <dd class="col-sm-8">{{ crop.cultivated_area }} {{ crop.area_unit|title }}</dd>
+                    <dt class="col-sm-4 text-muted">Season</dt>
+                    <dd class="col-sm-8">{{ crop.season }}</dd>
+                    <dt class="col-sm-4 text-muted">Sowing Date</dt>
+                    <dd class="col-sm-8">{{ crop.sowing_date|date:"d M Y" }}</dd>
+                    <dt class="col-sm-4 text-muted">Expected Harvest</dt>
+                    <dd class="col-sm-8">{{ crop.expected_harvest_date|date:"d M Y" }}</dd>
+                    <dt class="col-sm-4 text-muted">Actual Harvest</dt>
+                    <dd class="col-sm-8">{% if crop.actual_harvest_date %}{{ crop.actual_harvest_date|date:"d M Y" }}{% else %}-{% endif %}</dd>
+                    <dt class="col-sm-4 text-muted">Status</dt>
+                    <dd class="col-sm-8"><span class="badge bg-success text-capitalize">{{ crop.status|cut:"_" }}</span></dd>
+                    <dt class="col-sm-4 text-muted">Description</dt>
+                    <dd class="col-sm-8">{{ crop.description|default:"No description provided." }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

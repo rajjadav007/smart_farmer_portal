@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Agricultural Officer Dashboard | Smart Farmer Portal{% endblock %}
+
+{% block content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h4 mb-0 text-success fw-bold">
+            <i class="bi bi-clipboard2-pulse me-2"></i><span data-i18n="officer_dashboard">Agricultural Officer Dashboard</span>
+        </h1>
+        <span class="badge bg-success text-uppercase">{{ current_user.role }}</span>
+    </div>
+    <div class="card-body p-4">
+        <h2 class="h5 fw-semibold">Welcome, {{ current_user.full_name }}!</h2>
+        <p class="text-muted mb-0">
+            You are signed in as <strong>Agricultural Officer</strong> ({{ current_user.email }}).
+            Crop advisory publishing and farmer support tools will be available here soon.
+        </p>
+    </div>
+</div>
+{% endblock %}
