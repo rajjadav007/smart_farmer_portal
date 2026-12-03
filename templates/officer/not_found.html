@@ -1,0 +1,18 @@
+{% extends "officer/base_officer.html" %}
+
+{% block title %}Not Found | Smart Farmer Portal{% endblock %}
+
+{% block officer_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-body p-5 text-center">
+        <i class="bi bi-exclamation-circle text-warning display-4 mb-3"></i>
+        <h1 class="h4 fw-bold">{{ item_name|default:"Record" }} Not Found</h1>
+        <p class="text-muted mb-4">
+            The requested {{ item_name|default:"record"|lower }} could not be found or you do not have permission to access it.
+        </p>
+        <a href="{% url 'dashboard:officer_dashboard' %}" class="btn btn-success">
+            <i class="bi bi-arrow-left me-1"></i>Back to Officer Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

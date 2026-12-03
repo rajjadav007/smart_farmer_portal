@@ -1,0 +1,47 @@
+{% extends "officer/base_officer.html" %}
+
+{% block title %}Edit Profile | Smart Farmer Portal{% endblock %}
+
+{% block officer_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-pencil-square me-2"></i>Edit Officer Profile
+        </h1>
+        <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary btn-sm">Back to Profile</a>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="full_name" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="full_name" name="full_name" value="{{ profile.full_name|default:'' }}" required>
+                    <div class="invalid-feedback">Full name is required.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label fw-semibold">Email Address</label>
+                    <input type="email" class="form-control bg-light" id="email" value="{{ profile.email|default:'' }}" readonly disabled>
+                    <div class="form-text">Email cannot be changed here.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="mobile" class="form-label fw-semibold">Mobile Number</label>
+                    <input type="text" class="form-control" id="mobile" name="mobile" value="{{ profile.mobile|default:'' }}" placeholder="10-digit mobile number (optional)">
+                    <div class="form-text">Optional. Enter 10 digits if provided.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="role" class="form-label fw-semibold">Officer Role</label>
+                    <input type="text" class="form-control bg-light text-capitalize" id="role" value="{{ profile.role|default:'officer' }}" readonly disabled>
+                    <div class="form-text">Role and account status are managed by administrators.</div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-lg me-1"></i>Save Changes
+                </button>
+                <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

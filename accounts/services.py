@@ -234,3 +234,30 @@ class UserService(BaseCollectionService):
             confirm_password=confirm_password,
             role=validated_role,
         )
+
+    def get_officer_profile(self, user_id: str | ObjectId) -> Optional[dict[str, Any]]:
+        """Return sanitized officer profile from `users`, or None if missing/not officer."""
+        user = self.find_by_id(user_id)
+        if not user or user.get("role") != "officer":
+            return None
+        profile = sanitize_user(user)
+        profile.setdefault("mobile", "")
+        return profile
+
+    def update_officer_profile(
+        self, user_id: str | ObjectId, data: dict[str, Any]
+    ) -> int:
+        """Update permitted officer profile fields (`full_name`, `mobile`) only."""
+        user = self.find_by_id(user_id)
+        if not user or user.get("role") != "officer":
+            raise PermissionError("Officer profile not found.")
+
+        require_fields(data, ("full_name",))
+        full_name = str(data["full_name"]).strip()
+        raw_mobile = str(data.get("mobile") or "").strip()
+        mobile = validate_mobile_number(raw_mobile) if raw_mobile else ""
+
+        return self.update_by_id(
+            user_id,
+            {"full_name": full_name, "mobile": mobile},
+        )

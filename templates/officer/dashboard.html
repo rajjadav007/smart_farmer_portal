@@ -1,21 +1,227 @@
-{% extends "base.html" %}
+{% extends "officer/base_officer.html" %}
+{% load i18n %}
 
 {% block title %}Agricultural Officer Dashboard | Smart Farmer Portal{% endblock %}
 
-{% block content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h4 mb-0 text-success fw-bold">
-            <i class="bi bi-clipboard2-pulse me-2"></i><span data-i18n="officer_dashboard">Agricultural Officer Dashboard</span>
-        </h1>
-        <span class="badge bg-success text-uppercase">{{ current_user.role }}</span>
+{% block officer_content %}
+<!-- Welcome & Quick Actions -->
+<div class="card sfp-card shadow-sm mb-4">
+    <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h1 class="h4 fw-bold text-success mb-1">
+                {% trans "Welcome" %}, {{ current_user.full_name }}!
+            </h1>
+            <p class="text-muted mb-0 small">
+                {% trans "Agricultural Officer" %} &bull; {{ current_user.email }}
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'officer:advisory_add' %}" class="btn btn-success btn-sm">
+                <i class="bi bi-plus-circle me-1"></i>{% trans "Create New Advisory" %}
+            </a>
+            <a href="{% url 'officer:advisory_list' %}" class="btn btn-outline-success btn-sm">
+                <i class="bi bi-megaphone me-1"></i>{% trans "View All Advisories" %}
+            </a>
+            <a href="{% url 'officer:advisory_list' %}?status=published" class="btn btn-outline-success btn-sm">
+                <i class="bi bi-check-circle me-1"></i>{% trans "View Published Advisories" %}
+            </a>
+            <a href="{% url 'officer:advisory_list' %}?status=draft" class="btn btn-outline-success btn-sm">
+                <i class="bi bi-file-earmark-text me-1"></i>{% trans "View Draft Advisories" %}
+            </a>
+            <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-person me-1"></i>{% trans "My Profile" %}
+            </a>
+        </div>
     </div>
-    <div class="card-body p-4">
-        <h2 class="h5 fw-semibold">Welcome, {{ current_user.full_name }}!</h2>
-        <p class="text-muted mb-0">
-            You are signed in as <strong>Agricultural Officer</strong> ({{ current_user.email }}).
-            Crop advisory publishing and farmer support tools will be available here soon.
-        </p>
+</div>
+
+<!-- Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small fw-semibold">{% trans "Total Advisories" %}</span>
+                    <i class="bi bi-megaphone text-success fs-4"></i>
+                </div>
+                <div class="h3 fw-bold text-success mb-0">{{ stats.total_advisories }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small fw-semibold">{% trans "Published Advisories" %}</span>
+                    <i class="bi bi-check-circle text-success fs-4"></i>
+                </div>
+                <div class="h3 fw-bold text-success mb-0">{{ stats.published_advisories }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small fw-semibold">{% trans "Draft Advisories" %}</span>
+                    <i class="bi bi-file-earmark-text text-success fs-4"></i>
+                </div>
+                <div class="h3 fw-bold text-success mb-0">{{ stats.draft_advisories }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small fw-semibold">{% trans "Crop Categories Covered" %}</span>
+                    <i class="bi bi-flower2 text-success fs-4"></i>
+                </div>
+                <div class="h3 fw-bold text-success mb-0">{{ stats.crop_categories_covered }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recently Created & Recently Published Advisories -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card sfp-card shadow-sm h-100">
+            <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
+                <h2 class="h6 fw-bold text-success mb-0">{% trans "Recently Created Advisories" %}</h2>
+                <a href="{% url 'officer:advisory_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none">View All</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_created %}
+                    <div class="list-group list-group-flush">
+                        {% for adv in recent_created %}
+                            <a href="{% url 'officer:advisory_detail' adv.id %}" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <div class="fw-semibold text-success">{{ adv.title }}</div>
+                                        <small class="text-muted">{{ adv.crop_name }} &bull; {{ adv.season }}</small>
+                                    </div>
+                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">
+                                        {{ adv.status }}
+                                    </span>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted small">
+                        No advisories created yet. <a href="{% url 'officer:advisory_add' %}" class="text-success">Create your first advisory</a>.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card sfp-card shadow-sm h-100">
+            <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
+                <h2 class="h6 fw-bold text-success mb-0">{% trans "Recently Published Advisories" %}</h2>
+                <a href="{% url 'officer:advisory_list' %}?status=published" class="btn btn-link btn-sm text-success p-0 text-decoration-none">View Published</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_published %}
+                    <div class="list-group list-group-flush">
+                        {% for adv in recent_published %}
+                            <a href="{% url 'officer:advisory_detail' adv.id %}" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <div class="fw-semibold text-success">{{ adv.title }}</div>
+                                        <small class="text-muted">{{ adv.crop_name }} &bull; Valid until {{ adv.valid_until|date:"d M Y" }}</small>
+                                    </div>
+                                    <span class="badge bg-success-subtle text-success">Published</span>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted small">
+                        No published advisories yet.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Advisory Management Table -->
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
+        <h2 class="h6 fw-bold text-success mb-0">{% trans "Advisory Summary" %}</h2>
+        <a href="{% url 'officer:advisory_list' %}" class="btn btn-success btn-sm">Manage All</a>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_created %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Advisory Title</th>
+                            <th>Crop Name</th>
+                            <th>Season</th>
+                            <th>Growth Stage</th>
+                            <th>Validity Period</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for adv in recent_created %}
+                            <tr>
+                                <td class="fw-semibold">{{ adv.title }}</td>
+                                <td>{{ adv.crop_name }}</td>
+                                <td>{{ adv.season }}</td>
+                                <td>{{ adv.growth_stage }}</td>
+                                <td>{{ adv.valid_from|date:"d M Y" }} – {{ adv.valid_until|date:"d M Y" }}</td>
+                                <td>
+                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">
+                                        {{ adv.status }}
+                                    </span>
+                                </td>
+                                <td>{{ adv.created_at|date:"d M Y" }}</td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'officer:advisory_detail' adv.id %}" class="btn btn-outline-success btn-sm" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{% url 'officer:advisory_edit' adv.id %}" class="btn btn-outline-primary btn-sm" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    {% if adv.status == "draft" %}
+                                        <form method="post" action="{% url 'officer:advisory_publish' adv.id %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="next" value="{% url 'dashboard:officer_dashboard' %}">
+                                            <button type="submit" class="btn btn-outline-success btn-sm" title="Publish">
+                                                <i class="bi bi-upload"></i>
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <form method="post" action="{% url 'officer:advisory_unpublish' adv.id %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="next" value="{% url 'dashboard:officer_dashboard' %}">
+                                            <button type="submit" class="btn btn-outline-warning btn-sm" title="Unpublish">
+                                                <i class="bi bi-download"></i>
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                    <a href="{% url 'officer:advisory_delete' adv.id %}" class="btn btn-outline-danger btn-sm" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-4 text-center text-muted small">
+                No advisories available. Click <strong>Create New Advisory</strong> to get started.
+            </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

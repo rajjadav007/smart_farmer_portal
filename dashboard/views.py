@@ -35,12 +35,19 @@ def farmer_dashboard(request):
 
 @officer_required
 def officer_dashboard(request):
-    """Placeholder dashboard for authenticated agricultural officers."""
-    return render(
-        request,
-        "officer/dashboard.html",
-        {"current_user": request.current_user},
-    )
+    """Agricultural Officer dashboard with MongoDB-backed summary and recent advisories."""
+    officer_id = request.current_user["_id"]
+    service = AdvisoryService()
+    stats = service.get_officer_dashboard_stats(officer_id)
+    context = {
+        "current_user": request.current_user,
+        "stats": stats,
+        "recent_created": service.list_for_officer(officer_id, sort_by="created_at", limit=5),
+        "recent_published": service.list_for_officer(
+            officer_id, status="published", sort_by="published_at", limit=5
+        ),
+    }
+    return render(request, "officer/dashboard.html", context)
 
 
 @admin_required

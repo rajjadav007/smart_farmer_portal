@@ -1,0 +1,93 @@
+{% extends "officer/base_officer.html" %}
+
+{% block title %}{% if is_edit %}Edit Advisory{% else %}Create Advisory{% endif %} | Smart Farmer Portal{% endblock %}
+
+{% block officer_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-{% if is_edit %}pencil-square{% else %}plus-circle{% endif %} me-2"></i>
+            {% if is_edit %}Edit Advisory{% else %}Create New Advisory{% endif %}
+        </h1>
+        <a href="{% if is_edit %}{% url 'officer:advisory_detail' advisory.id %}{% else %}{% url 'officer:advisory_list' %}{% endif %}" class="btn btn-outline-secondary btn-sm">
+            Back
+        </a>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <label for="title" class="form-label fw-semibold">Advisory Title <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="title" name="title" value="{{ form_data.title|default:'' }}" placeholder="e.g., Kharif Paddy Pest Management Advisory" required>
+                    <div class="invalid-feedback">Advisory title is required.</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="crop_name" class="form-label fw-semibold">Crop Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="crop_name" name="crop_name" value="{{ form_data.crop_name|default:'' }}" placeholder="e.g., Paddy, Maize, Ragi" required>
+                    <div class="invalid-feedback">Crop name is required.</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="crop_variety" class="form-label fw-semibold">Crop Variety <span class="text-muted small">(optional)</span></label>
+                    <input type="text" class="form-control" id="crop_variety" name="crop_variety" value="{{ form_data.crop_variety|default:'' }}" placeholder="e.g., Sona Masoori, IR-64">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="season" class="form-label fw-semibold">Season <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="season" name="season" value="{{ form_data.season|default:'' }}" placeholder="e.g., Kharif, Rabi, Summer" required>
+                    <div class="invalid-feedback">Season is required.</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="growth_stage" class="form-label fw-semibold">Growth Stage <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="growth_stage" name="growth_stage" value="{{ form_data.growth_stage|default:'' }}" placeholder="e.g., Vegetative, Flowering, Harvesting" required>
+                    <div class="invalid-feedback">Growth stage is required.</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="valid_from" class="form-label fw-semibold">Valid From Date <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="valid_from" name="valid_from" value="{{ form_data.valid_from|default:'' }}" required>
+                    <div class="invalid-feedback">Valid-from date is required.</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="valid_until" class="form-label fw-semibold">Valid Until Date <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="valid_until" name="valid_until" value="{{ form_data.valid_until|default:'' }}" required>
+                    <div class="invalid-feedback">Valid-until date must be on or after valid-from date.</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="status" class="form-label fw-semibold">Publication Status <span class="text-danger">*</span></label>
+                    <select class="form-select" id="status" name="status" required>
+                        <option value="draft" {% if form_data.status != 'published' %}selected{% endif %}>Draft</option>
+                        <option value="published" {% if form_data.status == 'published' %}selected{% endif %}>Published</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label for="recommendations" class="form-label fw-semibold">Recommendations <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="recommendations" name="recommendations" rows="4" placeholder="Enter actionable farming recommendations..." required>{{ form_data.recommendations|default:'' }}</textarea>
+                    <div class="invalid-feedback">Recommendations are required.</div>
+                </div>
+
+                <div class="col-12">
+                    <label for="precautions" class="form-label fw-semibold">Precautions <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="precautions" name="precautions" rows="3" placeholder="Enter safety and crop precautions..." required>{{ form_data.precautions|default:'' }}</textarea>
+                    <div class="invalid-feedback">Precautions are required.</div>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-lg me-1"></i>{% if is_edit %}Update Advisory{% else %}Save Advisory{% endif %}
+                </button>
+                <a href="{% if is_edit %}{% url 'officer:advisory_detail' advisory.id %}{% else %}{% url 'officer:advisory_list' %}{% endif %}" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

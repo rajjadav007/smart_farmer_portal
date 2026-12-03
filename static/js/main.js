@@ -69,4 +69,19 @@ document.addEventListener("DOMContentLoaded", () => {
         sowingInput.addEventListener("input", validateDates);
         harvestInput.addEventListener("input", validateDates);
     }
+
+    // Advisory form: valid_until must not be before valid_from
+    const validFromInput = document.getElementById("valid_from");
+    const validUntilInput = document.getElementById("valid_until");
+    if (validFromInput && validUntilInput) {
+        const validateAdvisoryDates = () => {
+            if (validFromInput.value && validUntilInput.value && validUntilInput.value < validFromInput.value) {
+                validUntilInput.setCustomValidity("Valid-until date must be on or after valid-from date.");
+            } else {
+                validUntilInput.setCustomValidity("");
+            }
+        };
+        validFromInput.addEventListener("input", validateAdvisoryDates);
+        validUntilInput.addEventListener("input", validateAdvisoryDates);
+    }
 });

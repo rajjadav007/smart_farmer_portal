@@ -7,7 +7,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 from pymongo.errors import PyMongoError
 
-from accounts.decorators import _resolve_authenticated_user, admin_required
+from accounts.decorators import _resolve_authenticated_user, admin_required, officer_required
 from accounts.services import AuthenticationError, UserService
 
 logger = logging.getLogger(__name__)
@@ -129,3 +129,46 @@ def create_officer_view(request):
             messages.error(request, "Unable to create account right now.")
 
     return render(request, "accounts/create_officer.html", {"form_data": form_data})
+
+
+@officer_required
+def officer_profile_view(request):
+    """Display the logged-in Agricultural Officer's own profile."""
+    profile = UserService().get_officer_profile(request.current_user["_id"])
+    return render(
+        request,
+        "officer/profile.html",
+        {"current_user": request.current_user, "profile": profile},
+    )
+
+
+@officer_required
+def officer_profile_edit_view(request):
+    """Allow the logged-in officer to edit permitted fields (`full_name`, `mobile`) only."""
+    user_id = request.current_user["_id"]
+    service = UserService()
+    profile = service.get_officer_profile(user_id)
+
+    if request.method == "POST":
+        form_data = {
+            "full_name": request.POST.get("full_name", "").strip(),
+            "mobile": request.POST.get("mobile", "").strip(),
+        }
+        try:
+            service.update_officer_profile(user_id, form_data)
+            request.session["user_name"] = form_data["full_name"]
+            messages.success(request, "Profile updated successfully.")
+            return redirect("officer:profile")
+        except (ValueError, PermissionError) as exc:
+            messages.error(request, str(exc))
+            profile = {**profile, **form_data} if profile else form_data
+        except PyMongoError:
+            logger.exception("MongoDB error updating officer profile")
+            messages.error(request, "Unable to update profile right now.")
+            profile = {**profile, **form_data} if profile else form_data
+
+    return render(
+        request,
+        "officer/profile_edit.html",
+        {"current_user": request.current_user, "profile": profile},
+    )

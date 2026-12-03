@@ -15,6 +15,7 @@ urlpatterns = [
     path("farmer/crops/", include("crops.urls")),
     path("farmer/activities/", include("activities.urls")),
     path("farmer/advisories/", include("advisories.urls")),
+    path("officer/", include("advisories.officer_urls")),
     path("notifications/", include("notifications.urls")),
 ]
 
