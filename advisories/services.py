@@ -27,6 +27,38 @@ def _format_advisory(doc: dict[str, Any]) -> dict[str, Any]:
     return formatted
 
 
+def extract_advisory_form(post_data) -> dict[str, str]:
+    """Extract and strip advisory form fields from POST data."""
+    return {
+        "title": post_data.get("title", "").strip(),
+        "crop_name": post_data.get("crop_name", "").strip(),
+        "crop_variety": post_data.get("crop_variety", "").strip(),
+        "season": post_data.get("season", "").strip(),
+        "growth_stage": post_data.get("growth_stage", "").strip(),
+        "recommendations": post_data.get("recommendations", "").strip(),
+        "precautions": post_data.get("precautions", "").strip(),
+        "valid_from": post_data.get("valid_from", "").strip(),
+        "valid_until": post_data.get("valid_until", "").strip(),
+        "status": post_data.get("status", "").strip().lower(),
+    }
+
+
+def advisory_to_form_data(advisory: dict[str, Any]) -> dict[str, str]:
+    """Convert a MongoDB advisory document into initial HTML form values."""
+    return {
+        "title": advisory.get("title", ""),
+        "crop_name": advisory.get("crop_name", ""),
+        "crop_variety": advisory.get("crop_variety") or "",
+        "season": advisory.get("season", ""),
+        "growth_stage": advisory.get("growth_stage", ""),
+        "recommendations": advisory.get("recommendations", ""),
+        "precautions": advisory.get("precautions", ""),
+        "valid_from": advisory["valid_from"].strftime("%Y-%m-%d") if advisory.get("valid_from") else "",
+        "valid_until": advisory["valid_until"].strftime("%Y-%m-%d") if advisory.get("valid_until") else "",
+        "status": advisory.get("status", "draft"),
+    }
+
+
 class AdvisoryService(BaseCollectionService):
     """Data-access helpers for the `advisories` collection."""
 

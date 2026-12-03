@@ -8,24 +8,14 @@ from django.views.decorators.http import require_POST
 from pymongo.errors import PyMongoError
 
 from accounts.decorators import officer_required
-from advisories.services import ADVISORY_STATUSES, AdvisoryService
+from advisories.services import (
+    ADVISORY_STATUSES,
+    AdvisoryService,
+    advisory_to_form_data,
+    extract_advisory_form,
+)
 
 logger = logging.getLogger(__name__)
-
-
-def _extract_advisory_form(post_data) -> dict[str, str]:
-    return {
-        "title": post_data.get("title", "").strip(),
-        "crop_name": post_data.get("crop_name", "").strip(),
-        "crop_variety": post_data.get("crop_variety", "").strip(),
-        "season": post_data.get("season", "").strip(),
-        "growth_stage": post_data.get("growth_stage", "").strip(),
-        "recommendations": post_data.get("recommendations", "").strip(),
-        "precautions": post_data.get("precautions", "").strip(),
-        "valid_from": post_data.get("valid_from", "").strip(),
-        "valid_until": post_data.get("valid_until", "").strip(),
-        "status": post_data.get("status", "").strip().lower(),
-    }
 
 
 @officer_required
@@ -58,7 +48,7 @@ def officer_advisory_add_view(request):
     """Create a new advisory (as draft or published) for the logged-in officer."""
     form_data: dict[str, str] = {"status": "draft"}
     if request.method == "POST":
-        form_data = _extract_advisory_form(request.POST)
+        form_data = extract_advisory_form(request.POST)
         try:
             advisory_id = AdvisoryService().create_for_officer(
                 request.current_user["_id"], form_data
@@ -105,25 +95,10 @@ def officer_advisory_edit_view(request, advisory_id: str):
     if not advisory:
         return render(request, "officer/not_found.html", {"item_name": "Advisory"}, status=404)
 
-    form_data = {
-        "title": advisory.get("title", ""),
-        "crop_name": advisory.get("crop_name", ""),
-        "crop_variety": advisory.get("crop_variety") or "",
-        "season": advisory.get("season", ""),
-        "growth_stage": advisory.get("growth_stage", ""),
-        "recommendations": advisory.get("recommendations", ""),
-        "precautions": advisory.get("precautions", ""),
-        "valid_from": (
-            advisory["valid_from"].strftime("%Y-%m-%d") if advisory.get("valid_from") else ""
-        ),
-        "valid_until": (
-            advisory["valid_until"].strftime("%Y-%m-%d") if advisory.get("valid_until") else ""
-        ),
-        "status": advisory.get("status", "draft"),
-    }
+    form_data = advisory_to_form_data(advisory)
 
     if request.method == "POST":
-        form_data = _extract_advisory_form(request.POST)
+        form_data = extract_advisory_form(request.POST)
         try:
             updated = service.update_for_officer(advisory_id, officer_id, form_data)
             if not updated:
