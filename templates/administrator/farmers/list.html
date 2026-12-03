@@ -1,0 +1,87 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Farmer Management | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-person-lines-fill me-2"></i>{% trans "Farmer Management" %}
+        </h1>
+        <span class="badge bg-success-subtle text-success">{{ pagination.total }} farmers</span>
+    </div>
+
+    <div class="card-body border-bottom bg-light-subtle py-3">
+        <form method="get" action="{% url 'administrator:farmer_list' %}" class="row g-2 align-items-center">
+            <div class="col-md-8">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" class="form-control" name="q" value="{{ search_query }}" placeholder="Search by name, email, village, or district...">
+                </div>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-sm">Search</button>
+                {% if search_query %}
+                    <a href="{% url 'administrator:farmer_list' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <div class="card-body p-0">
+        {% if farmers %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Farmer Name</th>
+                            <th>Email</th>
+                            <th>Mobile Number</th>
+                            <th>Village</th>
+                            <th>District</th>
+                            <th>Land Area</th>
+                            <th>Account Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in farmers %}
+                            <tr>
+                                <td class="fw-semibold">{{ f.full_name }}</td>
+                                <td>{{ f.email }}</td>
+                                <td>{{ f.mobile|default:"-" }}</td>
+                                <td>{{ f.village|default:"-" }}</td>
+                                <td>{{ f.district|default:"-" }}</td>
+                                <td>
+                                    {% if f.land_area %}{{ f.land_area }} {{ f.land_unit }}{% else %}-{% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge {% if f.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {% if f.is_active %}Active{% else %}Inactive{% endif %}
+                                    </span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'administrator:farmer_detail' f.id %}" class="btn btn-outline-success btn-sm" title="View Details">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                    <form method="post" action="{% url 'administrator:farmer_toggle_status' f.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                        <button type="submit" class="btn btn-outline-{% if f.is_active %}warning{% else %}success{% endif %} btn-sm">
+                                            {% if f.is_active %}Deactivate{% else %}Activate{% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% include "administrator/_pagination.html" %}
+        {% else %}
+            <div class="p-5 text-center text-muted">No farmers found matching your search.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

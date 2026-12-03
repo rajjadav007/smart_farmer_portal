@@ -1,0 +1,192 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Reports & Analytics | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm mb-4">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-bar-chart-line me-2"></i>{% trans "Reports & Analytics" %}
+        </h1>
+        <span class="text-muted small">Live MongoDB Aggregations</span>
+    </div>
+</div>
+
+<!-- Advisories Published vs Draft Summary -->
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small fw-semibold">Published Advisories</div>
+                    <div class="h3 fw-bold text-success mb-0">{{ reports.advisory_published_count }}</div>
+                </div>
+                <i class="bi bi-check-circle text-success fs-2"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small fw-semibold">Draft Advisories</div>
+                    <div class="h3 fw-bold text-secondary mb-0">{{ reports.advisory_draft_count }}</div>
+                </div>
+                <i class="bi bi-file-earmark-text text-secondary fs-2"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts & Breakdowns -->
+<div class="row g-4">
+    <!-- Farmers by District -->
+    <div class="col-lg-6">
+        <div class="card sfp-card shadow-sm h-100">
+            <div class="card-header sfp-card-header py-2">
+                <h2 class="h6 fw-bold text-success mb-0">Total Farmers by District</h2>
+            </div>
+            <div class="card-body">
+                {% if reports.farmers_by_district %}
+                    <canvas id="farmersDistrictChart" height="200"></canvas>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-sm mb-0 small">
+                            <thead class="table-light"><tr><th>District</th><th class="text-end">Farmers</th></tr></thead>
+                            <tbody>
+                                {% for row in reports.farmers_by_district %}
+                                    <tr><td>{{ row.label }}</td><td class="text-end fw-semibold">{{ row.count }}</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4 small">No farmer district records available.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Crop Distribution by Name -->
+    <div class="col-lg-6">
+        <div class="card sfp-card shadow-sm h-100">
+            <div class="card-header sfp-card-header py-2">
+                <h2 class="h6 fw-bold text-success mb-0">Crop Distribution by Crop Name</h2>
+            </div>
+            <div class="card-body">
+                {% if reports.crops_by_name %}
+                    <canvas id="cropsNameChart" height="200"></canvas>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-sm mb-0 small">
+                            <thead class="table-light"><tr><th>Crop Name</th><th class="text-end">Count</th></tr></thead>
+                            <tbody>
+                                {% for row in reports.crops_by_name %}
+                                    <tr><td>{{ row.label }}</td><td class="text-end fw-semibold">{{ row.count }}</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4 small">No crop records available.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Crop Distribution by Status -->
+    <div class="col-lg-6">
+        <div class="card sfp-card shadow-sm h-100">
+            <div class="card-header sfp-card-header py-2">
+                <h2 class="h6 fw-bold text-success mb-0">Crop Distribution by Status</h2>
+            </div>
+            <div class="card-body">
+                {% if reports.crops_by_status %}
+                    <canvas id="cropsStatusChart" height="200"></canvas>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-sm mb-0 small">
+                            <thead class="table-light"><tr><th>Status</th><th class="text-end">Count</th></tr></thead>
+                            <tbody>
+                                {% for row in reports.crops_by_status %}
+                                    <tr><td class="text-capitalize">{{ row.label }}</td><td class="text-end fw-semibold">{{ row.count }}</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4 small">No crop status records available.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Farming Activities by Type -->
+    <div class="col-lg-6">
+        <div class="card sfp-card shadow-sm h-100">
+            <div class="card-header sfp-card-header py-2">
+                <h2 class="h6 fw-bold text-success mb-0">Farming Activities by Type</h2>
+            </div>
+            <div class="card-body">
+                {% if reports.activities_by_type %}
+                    <canvas id="activitiesTypeChart" height="200"></canvas>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-sm mb-0 small">
+                            <thead class="table-light"><tr><th>Activity Type</th><th class="text-end">Count</th></tr></thead>
+                            <tbody>
+                                {% for row in reports.activities_by_type %}
+                                    <tr><td class="text-capitalize">{{ row.label }}</td><td class="text-end fw-semibold">{{ row.count }}</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4 small">No activity records available.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ reports.farmers_by_district|json_script:"data-farmers-district" }}
+{{ reports.crops_by_name|json_script:"data-crops-name" }}
+{{ reports.crops_by_status|json_script:"data-crops-status" }}
+{{ reports.activities_by_type|json_script:"data-activities-type" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    if (typeof Chart === "undefined") return;
+
+    const palette = ["#198754", "#20c997", "#0d6efd", "#ffc107", "#fd7e14", "#6f42c1", "#6c757d"];
+    const renderChart = (canvasId, scriptId, type) => {
+        const canvas = document.getElementById(canvasId);
+        const dataEl = document.getElementById(scriptId);
+        if (!canvas || !dataEl) return;
+        const rows = JSON.parse(dataEl.textContent || "[]");
+        if (!rows.length) return;
+        new Chart(canvas, {
+            type,
+            data: {
+                labels: rows.map(r => r.label),
+                datasets: [{
+                    label: "Count",
+                    data: rows.map(r => r.count),
+                    backgroundColor: rows.map((_, i) => palette[i % palette.length]),
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: type === "doughnut" } },
+                scales: type === "bar" ? { y: { beginAtZero: true, ticks: { precision: 0 } } } : {}
+            }
+        });
+    };
+
+    renderChart("farmersDistrictChart", "data-farmers-district", "bar");
+    renderChart("cropsNameChart", "data-crops-name", "bar");
+    renderChart("cropsStatusChart", "data-crops-status", "doughnut");
+    renderChart("activitiesTypeChart", "data-activities-type", "doughnut");
+});
+</script>
+{% endblock %}

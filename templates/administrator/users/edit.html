@@ -1,0 +1,40 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Edit User | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-pencil-square me-2"></i>Edit User: {{ target_user.full_name }}
+        </h1>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="full_name" class="form-label fw-semibold">Full Name</label>
+                <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.full_name }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control" value="{{ target_user.email }}" disabled>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Role</label>
+                <input type="text" class="form-control text-capitalize" value="{{ target_user.role }}" disabled>
+                <div class="form-text">Role cannot be changed from this form.</div>
+            </div>
+            <div class="mb-3">
+                <label for="mobile" class="form-label fw-semibold">Mobile Number (Optional)</label>
+                <input type="text" class="form-control" id="mobile" name="mobile" value="{{ form_data.mobile }}" placeholder="10-digit mobile number">
+            </div>
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'administrator:user_detail' target_user.id %}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-success">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

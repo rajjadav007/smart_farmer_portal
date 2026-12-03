@@ -1,0 +1,92 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}User Management | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-people me-2"></i>{% trans "User Management" %}
+        </h1>
+        <span class="badge bg-success-subtle text-success">{{ pagination.total }} users</span>
+    </div>
+
+    <div class="card-body border-bottom bg-light-subtle py-3">
+        <form method="get" action="{% url 'administrator:user_list' %}" class="row g-2 align-items-center">
+            <div class="col-md-5">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" class="form-control" name="q" value="{{ search_query }}" placeholder="Search by name or email...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="role" class="form-select form-select-sm">
+                    <option value="" {% if not role_filter %}selected{% endif %}>All Roles</option>
+                    {% for r in roles %}
+                        <option value="{{ r }}" {% if role_filter == r %}selected{% endif %}>{{ r|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-sm">Apply</button>
+                {% if search_query or role_filter %}
+                    <a href="{% url 'administrator:user_list' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <div class="card-body p-0">
+        {% if users %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Account Status</th>
+                            <th>Created Date</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                            <tr>
+                                <td class="fw-semibold">{{ u.full_name }}</td>
+                                <td>{{ u.email }}</td>
+                                <td><span class="badge bg-light text-success border text-capitalize">{{ u.role }}</span></td>
+                                <td>
+                                    <span class="badge {% if u.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {% if u.is_active %}Active{% else %}Inactive{% endif %}
+                                    </span>
+                                </td>
+                                <td>{{ u.created_at|date:"d M Y" }}</td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'administrator:user_detail' u.id %}" class="btn btn-outline-success btn-sm" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{% url 'administrator:user_edit' u.id %}" class="btn btn-outline-primary btn-sm" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form method="post" action="{% url 'administrator:user_toggle_status' u.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                        <button type="submit" class="btn btn-outline-{% if u.is_active %}warning{% else %}success{% endif %} btn-sm">
+                                            {% if u.is_active %}Deactivate{% else %}Activate{% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% include "administrator/_pagination.html" %}
+        {% else %}
+            <div class="p-5 text-center text-muted">No users found matching your criteria.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

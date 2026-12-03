@@ -1,0 +1,56 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_edit %}Edit Officer{% else %}Add Officer{% endif %} | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-person-badge me-2"></i>
+            {% if is_edit %}Edit Agricultural Officer{% else %}Create Agricultural Officer Account{% endif %}
+        </h1>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="full_name" class="form-label fw-semibold">Full Name</label>
+                <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.full_name|default:'' }}" required>
+            </div>
+            {% if is_edit %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email</label>
+                    <input type="email" class="form-control" value="{{ officer.email }}" disabled>
+                </div>
+            {% else %}
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ form_data.email|default:'' }}" required>
+                </div>
+            {% endif %}
+            <div class="mb-3">
+                <label for="mobile" class="form-label fw-semibold">Mobile Number (Optional)</label>
+                <input type="text" class="form-control" id="mobile" name="mobile" value="{{ form_data.mobile|default:'' }}" placeholder="10-digit mobile number">
+            </div>
+            {% if not is_edit %}
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" minlength="8" required>
+                    <div class="form-text">Minimum 8 characters with at least one letter and one number.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="confirm_password" class="form-label fw-semibold">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="8" required>
+                </div>
+            {% endif %}
+            <div class="d-flex justify-content-between">
+                <a href="{% if is_edit %}{% url 'administrator:officer_detail' officer.id %}{% else %}{% url 'administrator:officer_list' %}{% endif %}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-success">
+                    {% if is_edit %}Save Changes{% else %}Create Officer{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

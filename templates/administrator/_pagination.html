@@ -1,0 +1,18 @@
+{% if pagination.total_pages > 1 %}
+<nav aria-label="Page navigation" class="p-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <span class="text-muted small">
+        Page {{ pagination.page }} of {{ pagination.total_pages }} ({{ pagination.total }} total)
+    </span>
+    <ul class="pagination pagination-sm mb-0">
+        <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+            <a class="page-link text-success" href="?page={{ pagination.prev_page }}{% if query_string %}&{{ query_string }}{% endif %}">Previous</a>
+        </li>
+        <li class="page-item active">
+            <span class="page-link bg-success border-success">{{ pagination.page }}</span>
+        </li>
+        <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+            <a class="page-link text-success" href="?page={{ pagination.next_page }}{% if query_string %}&{{ query_string }}{% endif %}">Next</a>
+        </li>
+    </ul>
+</nav>
+{% endif %}

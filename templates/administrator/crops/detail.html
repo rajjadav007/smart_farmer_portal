@@ -1,0 +1,83 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Crop Details | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm mb-4">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-flower2 me-2"></i>{{ crop.crop_name }} ({{ crop.variety }})
+        </h1>
+        <a href="{% url 'administrator:crop_list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-3">
+            <div class="col-md-4"><div class="text-muted small">Crop Name</div><div class="fw-semibold">{{ crop.crop_name }}</div></div>
+            <div class="col-md-4"><div class="text-muted small">Variety</div><div class="fw-semibold">{{ crop.variety }}</div></div>
+            <div class="col-md-4">
+                <div class="text-muted small">Status</div>
+                <span class="badge bg-success-subtle text-success text-capitalize">{{ crop.status }}</span>
+            </div>
+            <div class="col-md-4"><div class="text-muted small">Cultivated Area</div><div class="fw-semibold">{{ crop.cultivated_area }} {{ crop.area_unit }}</div></div>
+            <div class="col-md-4"><div class="text-muted small">Season</div><div class="fw-semibold">{{ crop.season }}</div></div>
+            <div class="col-md-4"><div class="text-muted small">Sowing Date</div><div class="fw-semibold">{{ crop.sowing_date|date:"d M Y" }}</div></div>
+            <div class="col-md-4"><div class="text-muted small">Expected Harvest Date</div><div class="fw-semibold">{{ crop.expected_harvest_date|date:"d M Y" }}</div></div>
+            {% if crop.actual_harvest_date %}
+                <div class="col-md-4"><div class="text-muted small">Actual Harvest Date</div><div class="fw-semibold">{{ crop.actual_harvest_date|date:"d M Y" }}</div></div>
+            {% endif %}
+            {% if crop.description %}
+                <div class="col-12"><div class="text-muted small">Description</div><div>{{ crop.description }}</div></div>
+            {% endif %}
+        </div>
+
+        {% if farmer %}
+            <hr class="my-4">
+            <h2 class="h6 fw-bold text-success mb-2">Associated Farmer</h2>
+            <div class="row g-2 small">
+                <div class="col-md-4"><strong>Name:</strong> <a href="{% url 'administrator:farmer_detail' farmer.id %}" class="text-success">{{ farmer.full_name }}</a></div>
+                <div class="col-md-4"><strong>Village / District:</strong> {{ farmer.village|default:"-" }}, {{ farmer.district|default:"-" }}</div>
+                <div class="col-md-4"><strong>Mobile:</strong> {{ farmer.mobile|default:"-" }}</div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-2">
+        <h2 class="h6 fw-bold text-success mb-0">Recorded Activities ({{ activities|length }})</h2>
+    </div>
+    <div class="card-body p-0">
+        {% if activities %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Activity</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th class="text-end">View</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in activities %}
+                            <tr>
+                                <td class="fw-semibold">{{ a.activity_name }}</td>
+                                <td class="text-capitalize">{{ a.activity_type }}</td>
+                                <td>{{ a.activity_date|date:"d M Y" }}</td>
+                                <td>{{ a.description|truncatechars:60|default:"-" }}</td>
+                                <td class="text-end">
+                                    <a href="{% url 'administrator:activity_detail' a.id %}" class="btn btn-outline-success btn-sm"><i class="bi bi-eye"></i></a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-4 text-center text-muted small">No activities recorded for this crop.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

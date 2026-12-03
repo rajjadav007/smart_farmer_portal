@@ -1,0 +1,91 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Crop Monitoring | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-flower2 me-2"></i>{% trans "Crop Monitoring" %}
+        </h1>
+        <span class="badge bg-success-subtle text-success">{{ pagination.total }} crops</span>
+    </div>
+
+    <div class="card-body border-bottom bg-light-subtle py-3">
+        <form method="get" action="{% url 'administrator:crop_list' %}" class="row g-2 align-items-center">
+            <div class="col-md-4">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" class="form-control" name="q" value="{{ search_query }}" placeholder="Search crop name or variety...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="status" class="form-select form-select-sm">
+                    <option value="" {% if not status_filter %}selected{% endif %}>All Statuses</option>
+                    {% for s in crop_statuses %}
+                        <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control form-control-sm" name="season" value="{{ season_filter }}" placeholder="Season (e.g., Kharif, Rabi)">
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-sm">Filter</button>
+                {% if search_query or status_filter or season_filter %}
+                    <a href="{% url 'administrator:crop_list' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <div class="card-body p-0">
+        {% if crops %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Crop Name</th>
+                            <th>Variety</th>
+                            <th>Farmer</th>
+                            <th>Cultivated Area</th>
+                            <th>Season</th>
+                            <th>Sowing Date</th>
+                            <th>Expected Harvest Date</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in crops %}
+                            <tr>
+                                <td class="fw-semibold">{{ c.crop_name }}</td>
+                                <td>{{ c.variety }}</td>
+                                <td>
+                                    <a href="{% url 'administrator:farmer_detail' c.farmer_id_str %}" class="text-success text-decoration-none">
+                                        {{ c.farmer_name }}
+                                    </a>
+                                </td>
+                                <td>{{ c.cultivated_area }} {{ c.area_unit }}</td>
+                                <td>{{ c.season }}</td>
+                                <td>{{ c.sowing_date|date:"d M Y" }}</td>
+                                <td>{{ c.expected_harvest_date|date:"d M Y" }}</td>
+                                <td><span class="badge bg-success-subtle text-success text-capitalize">{{ c.status }}</span></td>
+                                <td class="text-end">
+                                    <a href="{% url 'administrator:crop_detail' c.id %}" class="btn btn-outline-success btn-sm" title="View Crop">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% include "administrator/_pagination.html" %}
+        {% else %}
+            <div class="p-5 text-center text-muted">No crop records found matching your criteria.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

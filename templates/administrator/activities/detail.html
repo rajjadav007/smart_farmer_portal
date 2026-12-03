@@ -1,0 +1,56 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Activity Details | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-calendar-check me-2"></i>{{ activity.activity_name }}
+        </h1>
+        <a href="{% url 'administrator:activity_list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-3">
+            <div class="col-md-4"><div class="text-muted small">Activity Type</div><div class="fw-semibold text-capitalize">{{ activity.activity_type }}</div></div>
+            <div class="col-md-4"><div class="text-muted small">Activity Date</div><div class="fw-semibold">{{ activity.activity_date|date:"d M Y" }}</div></div>
+            <div class="col-md-4">
+                <div class="text-muted small">Quantity</div>
+                <div class="fw-semibold">{% if activity.quantity %}{{ activity.quantity }} {{ activity.quantity_unit|default:"" }}{% else %}-{% endif %}</div>
+            </div>
+            {% if activity.product_details %}
+                <div class="col-md-6"><div class="text-muted small">Product Details</div><div class="fw-semibold">{{ activity.product_details }}</div></div>
+            {% endif %}
+            <div class="col-12">
+                <div class="text-muted small">Description</div>
+                <div>{{ activity.description|default:"No description provided." }}</div>
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <div class="row g-4">
+            {% if crop %}
+            <div class="col-md-6">
+                <h2 class="h6 fw-bold text-success mb-2">Associated Crop</h2>
+                <div class="small">
+                    <div><strong>Crop:</strong> <a href="{% url 'administrator:crop_detail' crop.id %}" class="text-success">{{ crop.crop_name }} ({{ crop.variety }})</a></div>
+                    <div><strong>Season:</strong> {{ crop.season }}</div>
+                    <div><strong>Status:</strong> <span class="text-capitalize">{{ crop.status }}</span></div>
+                </div>
+            </div>
+            {% endif %}
+            {% if farmer %}
+            <div class="col-md-6">
+                <h2 class="h6 fw-bold text-success mb-2">Associated Farmer</h2>
+                <div class="small">
+                    <div><strong>Name:</strong> <a href="{% url 'administrator:farmer_detail' farmer.id %}" class="text-success">{{ farmer.full_name }}</a></div>
+                    <div><strong>Location:</strong> {{ farmer.village|default:"-" }}, {{ farmer.district|default:"-" }}</div>
+                    <div><strong>Mobile:</strong> {{ farmer.mobile|default:"-" }}</div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

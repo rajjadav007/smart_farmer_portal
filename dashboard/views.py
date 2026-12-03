@@ -52,9 +52,7 @@ def officer_dashboard(request):
 
 @admin_required
 def admin_dashboard(request):
-    """Placeholder dashboard for authenticated administrators."""
-    return render(
-        request,
-        "administrator/dashboard.html",
-        {"current_user": request.current_user},
-    )
+    """Main administrator dashboard with MongoDB-backed stats and recent records."""
+    from dashboard.admin_views import admin_dashboard_view
+
+    return admin_dashboard_view(request)

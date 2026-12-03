@@ -1,0 +1,110 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Advisory Management | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
+        <h1 class="h5 fw-bold text-success mb-0">
+            <i class="bi bi-megaphone me-2"></i>{% trans "Advisory Management" %}
+        </h1>
+        <span class="badge bg-success-subtle text-success">{{ pagination.total }} advisories</span>
+    </div>
+
+    <div class="card-body border-bottom bg-light-subtle py-3">
+        <form method="get" action="{% url 'administrator:advisory_list' %}" class="row g-2 align-items-center">
+            <div class="col-md-5">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" class="form-control" name="q" value="{{ search_query }}" placeholder="Search by title or crop name...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="status" class="form-select form-select-sm">
+                    <option value="" {% if not status_filter %}selected{% endif %}>All Statuses</option>
+                    <option value="published" {% if status_filter == 'published' %}selected{% endif %}>Published</option>
+                    <option value="draft" {% if status_filter == 'draft' %}selected{% endif %}>Draft</option>
+                </select>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-sm">Apply</button>
+                {% if search_query or status_filter %}
+                    <a href="{% url 'administrator:advisory_list' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <div class="card-body p-0">
+        {% if advisories %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Title</th>
+                            <th>Crop Name</th>
+                            <th>Officer</th>
+                            <th>Validity Period</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for adv in advisories %}
+                            <tr>
+                                <td class="fw-semibold">
+                                    <a href="{% url 'administrator:advisory_detail' adv.id %}" class="text-success text-decoration-none">
+                                        {{ adv.title }}
+                                    </a>
+                                </td>
+                                <td>{{ adv.crop_name }}</td>
+                                <td>
+                                    <a href="{% url 'administrator:officer_detail' adv.officer_id_str %}" class="text-decoration-none">
+                                        {{ adv.officer_name }}
+                                    </a>
+                                </td>
+                                <td>{{ adv.valid_from|date:"d M Y" }} – {{ adv.valid_until|date:"d M Y" }}</td>
+                                <td>
+                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">
+                                        {{ adv.status }}
+                                    </span>
+                                </td>
+                                <td>{{ adv.created_at|date:"d M Y" }}</td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'administrator:advisory_detail' adv.id %}" class="btn btn-outline-success btn-sm" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{% url 'administrator:advisory_edit' adv.id %}" class="btn btn-outline-primary btn-sm" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    {% if adv.status == "draft" %}
+                                        <form method="post" action="{% url 'administrator:advisory_publish' adv.id %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                            <button type="submit" class="btn btn-outline-success btn-sm" title="Publish">Publish</button>
+                                        </form>
+                                    {% else %}
+                                        <form method="post" action="{% url 'administrator:advisory_unpublish' adv.id %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                            <button type="submit" class="btn btn-outline-warning btn-sm" title="Unpublish">Unpublish</button>
+                                        </form>
+                                    {% endif %}
+                                    <a href="{% url 'administrator:advisory_delete' adv.id %}" class="btn btn-outline-danger btn-sm" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% include "administrator/_pagination.html" %}
+        {% else %}
+            <div class="p-5 text-center text-muted">No advisories found matching your criteria.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

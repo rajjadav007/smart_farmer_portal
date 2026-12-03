@@ -1,0 +1,19 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Not Found | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm">
+    <div class="card-body p-5 text-center">
+        <i class="bi bi-exclamation-circle text-warning display-4 mb-3"></i>
+        <h1 class="h4 fw-bold">{{ item_name|default:"Record" }} {% trans "Not Found" %}</h1>
+        <p class="text-muted mb-4">
+            {% trans "The requested record could not be found or the identifier is invalid." %}
+        </p>
+        <a href="{% url 'dashboard:admin_dashboard' %}" class="btn btn-success">
+            <i class="bi bi-arrow-left me-1"></i>{% trans "Back to Admin Dashboard" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

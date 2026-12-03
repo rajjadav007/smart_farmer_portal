@@ -1,0 +1,30 @@
+{% extends "administrator/base_admin.html" %}
+{% load i18n %}
+
+{% block title %}Confirm Delete Advisory | Smart Farmer Portal{% endblock %}
+
+{% block admin_content %}
+<div class="card sfp-card shadow-sm border-danger">
+    <div class="card-header bg-danger-subtle text-danger py-3">
+        <h1 class="h5 fw-bold mb-0">
+            <i class="bi bi-exclamation-triangle me-2"></i>Confirm Advisory Deletion
+        </h1>
+    </div>
+    <div class="card-body p-4">
+        <p>Are you sure you want to permanently delete this advisory?</p>
+        <div class="alert alert-light border">
+            <div class="fw-bold">{{ advisory.title }}</div>
+            <div class="small text-muted">
+                Crop: {{ advisory.crop_name }} &bull; Status: {{ advisory.status|title }}
+            </div>
+        </div>
+        <form method="post" class="d-flex justify-content-between">
+            {% csrf_token %}
+            <a href="{% url 'administrator:advisory_detail' advisory.id %}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>Delete Advisory
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
