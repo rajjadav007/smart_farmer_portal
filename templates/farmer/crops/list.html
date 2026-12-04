@@ -3,20 +3,30 @@
 {% block title %}My Crops | Smart Farmer Portal{% endblock %}
 
 {% block farmer_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-flower2 me-2"></i>My Crops
-        </h1>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:farmer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">My Crops</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-flower2 text-success me-2"></i>My Crops</h1>
+        <p class="sfp-page-subtitle">Manage cultivated crops, varieties, land area, and harvest status</p>
+    </div>
+    <div>
         <a href="{% url 'crops:add' %}" class="btn btn-success btn-sm">
             <i class="bi bi-plus-circle me-1"></i>Add New Crop
         </a>
     </div>
+</div>
+
+<div class="card sfp-card">
     <div class="card-body p-0">
         {% if crops %}
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>Crop</th>
                             <th>Variety</th>
@@ -30,13 +40,15 @@
                     <tbody>
                         {% for crop in crops %}
                             <tr>
-                                <td class="fw-semibold">{{ crop.crop_name }}</td>
+                                <td class="fw-semibold">
+                                    <a href="{% url 'crops:detail' crop.id %}" class="text-success text-decoration-none">{{ crop.crop_name }}</a>
+                                </td>
                                 <td>{{ crop.variety }}</td>
                                 <td>{{ crop.cultivated_area }} {{ crop.area_unit|title }}</td>
                                 <td>{{ crop.season }}</td>
                                 <td>{{ crop.sowing_date|date:"d M Y" }}</td>
                                 <td>
-                                    <span class="badge bg-success-subtle text-success text-capitalize">
+                                    <span class="badge badge-forest-soft text-capitalize">
                                         {{ crop.status|cut:"_" }}
                                     </span>
                                 </td>
@@ -51,9 +63,13 @@
                 </table>
             </div>
         {% else %}
-            <div class="p-5 text-center text-muted">
-                <p class="mb-3">You have not added any crops yet.</p>
-                <a href="{% url 'crops:add' %}" class="btn btn-success">Add Your First Crop</a>
+            <div class="sfp-empty-state">
+                <div class="sfp-empty-icon"><i class="bi bi-flower2"></i></div>
+                <h2 class="h6 fw-bold mb-1">No crops recorded yet</h2>
+                <p class="text-muted small mb-3">You have not added any crops yet. Add your first crop to start tracking activities.</p>
+                <a href="{% url 'crops:add' %}" class="btn btn-success btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i>Add Your First Crop
+                </a>
             </div>
         {% endif %}
     </div>

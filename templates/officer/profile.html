@@ -3,33 +3,46 @@
 {% block title %}My Profile | Smart Farmer Portal{% endblock %}
 
 {% block officer_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-person-vcard me-2"></i>My Officer Profile
-        </h1>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:officer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">My Profile</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-person-vcard text-success me-2"></i>My Officer Profile</h1>
+        <p class="sfp-page-subtitle">Your Agricultural Officer account details and contact information</p>
+    </div>
+    <div>
         <a href="{% url 'officer:profile_edit' %}" class="btn btn-success btn-sm">
             <i class="bi bi-pencil-square me-1"></i>Edit Profile
         </a>
     </div>
+</div>
+
+<div class="card sfp-card">
+    <div class="card-header sfp-card-header">
+        <h2 class="sfp-card-title">Officer Account Details</h2>
+    </div>
     <div class="card-body p-4">
-        <div class="row g-3">
+        <div class="row g-4">
             <div class="col-md-6">
-                <div class="text-muted small">Full Name</div>
+                <div class="text-muted small mb-1">Full Name</div>
                 <div class="fw-semibold">{{ profile.full_name }}</div>
             </div>
             <div class="col-md-6">
-                <div class="text-muted small">Email Address</div>
+                <div class="text-muted small mb-1">Email Address</div>
                 <div class="fw-semibold">{{ profile.email }}</div>
             </div>
             <div class="col-md-6">
-                <div class="text-muted small">Mobile Number</div>
+                <div class="text-muted small mb-1">Mobile Number</div>
                 <div class="fw-semibold">{{ profile.mobile|default:"Not provided" }}</div>
             </div>
             <div class="col-md-6">
-                <div class="text-muted small">Officer Role</div>
+                <div class="text-muted small mb-1">Officer Role</div>
                 <div class="fw-semibold text-capitalize">
-                    <span class="badge bg-success-subtle text-success">{{ profile.role }}</span>
+                    <span class="badge badge-forest-soft">{{ profile.role }}</span>
                 </div>
             </div>
         </div>

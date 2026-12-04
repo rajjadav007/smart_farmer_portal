@@ -4,33 +4,49 @@
 {% block title %}Edit Profile | Smart Farmer Portal{% endblock %}
 
 {% block admin_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-pencil-square me-2"></i>{% trans "Edit Administrator Profile" %}
-        </h1>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:admin_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'administrator:profile' %}">My Profile</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit Profile</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-pencil-square text-success me-2"></i>{% trans "Edit Administrator Profile" %}</h1>
     </div>
+    <div>
+        <a href="{% url 'administrator:profile' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Back to Profile
+        </a>
+    </div>
+</div>
+
+<div class="card sfp-card">
     <div class="card-body p-4">
         <form method="post" class="needs-validation" novalidate>
             {% csrf_token %}
-            <div class="mb-3">
-                <label for="full_name" class="form-label fw-semibold">Full Name</label>
-                <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.full_name }}" required>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="full_name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.full_name }}" required>
+                    <div class="invalid-feedback">Full name is required.</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control bg-light" value="{{ profile.email }}" disabled>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Role</label>
+                    <input type="text" class="form-control bg-light text-uppercase" value="{{ profile.role }}" disabled>
+                    <div class="form-text">Administrators cannot change their own role.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="mobile" class="form-label">Mobile Number (Optional)</label>
+                    <input type="text" class="form-control" id="mobile" name="mobile" value="{{ form_data.mobile }}" placeholder="10-digit mobile number">
+                </div>
             </div>
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Email</label>
-                <input type="email" class="form-control" value="{{ profile.email }}" disabled>
-            </div>
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Role</label>
-                <input type="text" class="form-control text-uppercase" value="{{ profile.role }}" disabled>
-                <div class="form-text">Administrators cannot change their own role.</div>
-            </div>
-            <div class="mb-3">
-                <label for="mobile" class="form-label fw-semibold">Mobile Number (Optional)</label>
-                <input type="text" class="form-control" id="mobile" name="mobile" value="{{ form_data.mobile }}" placeholder="10-digit mobile number">
-            </div>
-            <div class="d-flex justify-content-between">
+            <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
                 <a href="{% url 'administrator:profile' %}" class="btn btn-outline-secondary">Cancel</a>
                 <button type="submit" class="btn btn-success">Save Changes</button>
             </div>

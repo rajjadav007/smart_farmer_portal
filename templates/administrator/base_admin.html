@@ -1,17 +1,18 @@
 {% extends "base.html" %}
 {% load i18n %}
 
+{% block mobile_sidebar_toggle %}
+<button class="btn btn-outline-light btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebarOffcanvas" aria-controls="adminSidebarOffcanvas" aria-label="Toggle Admin Menu">
+    <i class="bi bi-list fs-5"></i>
+</button>
+{% endblock %}
+
 {% block nav_items %}
-<li class="nav-item">
-    <a class="nav-link text-white" href="{% url 'administrator:profile' %}">
+<li class="nav-item d-flex align-items-center gap-2">
+    <a class="nav-link text-white fw-medium px-2" href="{% url 'administrator:profile' %}">
         <i class="bi bi-person-circle me-1"></i>{{ current_user.full_name|default:request.session.user_name }}
-        <span class="badge bg-light text-success ms-1 text-uppercase">Admin</span>
     </a>
-</li>
-<li class="nav-item">
-    <a class="nav-link text-white-50" href="{% url 'administrator:profile' %}">
-        <i class="bi bi-person-vcard me-1"></i><span data-i18n="profile">{% trans "Profile" %}</span>
-    </a>
+    <span class="sfp-role-pill text-uppercase">Admin</span>
 </li>
 <li class="nav-item">
     <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
@@ -23,64 +24,122 @@
 </li>
 {% endblock %}
 
-{% block content %}
-<div class="row g-4">
-    <!-- Responsive Sidebar -->
-    <aside class="col-lg-3">
-        <div class="card sfp-card shadow-sm sfp-sidebar">
-            <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-                <span class="fw-bold text-success">
-                    <i class="bi bi-shield-lock me-2"></i><span data-i18n="admin_menu">{% trans "Admin Menu" %}</span>
-                </span>
-                <button class="btn btn-sm btn-outline-success d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminSidebarMenu" aria-expanded="true" aria-controls="adminSidebarMenu">
-                    <i class="bi bi-list"></i>
-                </button>
-            </div>
-            <div class="collapse show d-lg-block" id="adminSidebarMenu">
-                <div class="list-group list-group-flush">
-                    <a href="{% url 'dashboard:admin_dashboard' %}" class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'admin_dashboard' %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-speedometer2 me-2"></i><span data-i18n="dashboard">{% trans "Dashboard" %}</span>
-                    </a>
-                    <a href="{% url 'administrator:user_list' %}" class="list-group-item list-group-item-action {% if 'user_' in request.resolver_match.url_name %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-people me-2"></i><span data-i18n="user_management">{% trans "User Management" %}</span>
-                    </a>
-                    <a href="{% url 'administrator:farmer_list' %}" class="list-group-item list-group-item-action {% if 'farmer_' in request.resolver_match.url_name %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-person-lines-fill me-2"></i><span data-i18n="farmers">{% trans "Farmers" %}</span>
-                    </a>
-                    <a href="{% url 'administrator:officer_list' %}" class="list-group-item list-group-item-action {% if 'officer_' in request.resolver_match.url_name %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-person-badge me-2"></i><span data-i18n="agricultural_officers">{% trans "Agricultural Officers" %}</span>
-                    </a>
-                    <a href="{% url 'administrator:crop_list' %}" class="list-group-item list-group-item-action {% if 'crop_' in request.resolver_match.url_name %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-flower2 me-2"></i><span data-i18n="crop_monitoring">{% trans "Crop Monitoring" %}</span>
-                    </a>
-                    <a href="{% url 'administrator:activity_list' %}" class="list-group-item list-group-item-action {% if 'activity_' in request.resolver_match.url_name %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-calendar-check me-2"></i><span data-i18n="farm_activities">{% trans "Farm Activities" %}</span>
-                    </a>
-                    <a href="{% url 'administrator:advisory_list' %}" class="list-group-item list-group-item-action {% if 'advisory_' in request.resolver_match.url_name %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-megaphone me-2"></i><span data-i18n="advisory_management">{% trans "Advisory Management" %}</span>
-                    </a>
-                    <a href="{% url 'administrator:reports' %}" class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'reports' %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-bar-chart-line me-2"></i><span data-i18n="reports">{% trans "Reports" %}</span>
-                    </a>
-                    <a href="{% url 'administrator:profile' %}" class="list-group-item list-group-item-action {% if 'profile' in request.resolver_match.url_name %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-person-vcard me-2"></i><span data-i18n="my_profile">{% trans "My Profile" %}</span>
-                    </a>
-                    <div class="list-group-item">
-                        <form method="post" action="{% url 'accounts:logout' %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-outline-danger btn-sm w-100 text-start">
-                                <i class="bi bi-box-arrow-right me-2"></i><span data-i18n="logout">{% trans "Logout" %}</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
+{% block app_layout %}
+<div class="sfp-shell">
+    <!-- Desktop Left Sidebar -->
+    <aside class="d-none d-lg-block sfp-sidebar-desktop" aria-label="Administrator navigation">
+        <div class="sfp-sidebar-inner">
+            <div class="sfp-sidebar-section-label">{% trans "Overview" %}</div>
+            <a href="{% url 'dashboard:admin_dashboard' %}" class="sfp-nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i><span data-i18n="dashboard">{% trans "Dashboard" %}</span>
+            </a>
+
+            <div class="sfp-sidebar-section-label">{% trans "User Directory" %}</div>
+            <a href="{% url 'administrator:user_list' %}" class="sfp-nav-link {% if 'user_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-people"></i><span data-i18n="user_management">{% trans "User Management" %}</span>
+            </a>
+            <a href="{% url 'administrator:farmer_list' %}" class="sfp-nav-link {% if 'farmer_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-person-lines-fill"></i><span data-i18n="farmers">{% trans "Farmers" %}</span>
+            </a>
+            <a href="{% url 'administrator:officer_list' %}" class="sfp-nav-link {% if 'officer_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-person-badge"></i><span data-i18n="agricultural_officers">{% trans "Agricultural Officers" %}</span>
+            </a>
+
+            <div class="sfp-sidebar-section-label">{% trans "Monitoring & Reports" %}</div>
+            <a href="{% url 'administrator:crop_list' %}" class="sfp-nav-link {% if 'crop_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-flower2"></i><span data-i18n="crop_monitoring">{% trans "Crop Monitoring" %}</span>
+            </a>
+            <a href="{% url 'administrator:activity_list' %}" class="sfp-nav-link {% if 'activity_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-calendar-check"></i><span data-i18n="farm_activities">{% trans "Farm Activities" %}</span>
+            </a>
+            <a href="{% url 'administrator:advisory_list' %}" class="sfp-nav-link {% if 'advisory_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-megaphone"></i><span data-i18n="advisory_management">{% trans "Advisory Management" %}</span>
+            </a>
+            <a href="{% url 'administrator:reports' %}" class="sfp-nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+                <i class="bi bi-bar-chart-line"></i><span data-i18n="reports">{% trans "Reports" %}</span>
+            </a>
+
+            <div class="sfp-sidebar-section-label">{% trans "Account" %}</div>
+            <a href="{% url 'administrator:profile' %}" class="sfp-nav-link {% if 'profile' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-person-vcard"></i><span data-i18n="my_profile">{% trans "My Profile" %}</span>
+            </a>
+
+            <div class="mt-auto pt-3 border-top">
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-box-arrow-right"></i><span data-i18n="logout">{% trans "Logout" %}</span>
+                    </button>
+                </form>
             </div>
         </div>
     </aside>
 
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="adminSidebarOffcanvas" aria-labelledby="adminSidebarOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h2 class="offcanvas-title h6 fw-bold text-success mb-0" id="adminSidebarOffcanvasLabel">
+                <i class="bi bi-shield-lock me-2"></i><span data-i18n="admin_menu">{% trans "Admin Menu" %}</span>
+            </h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="sfp-sidebar-section-label">{% trans "Overview" %}</div>
+            <a href="{% url 'dashboard:admin_dashboard' %}" class="sfp-nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i><span>{% trans "Dashboard" %}</span>
+            </a>
+            <div class="sfp-sidebar-section-label">{% trans "User Directory" %}</div>
+            <a href="{% url 'administrator:user_list' %}" class="sfp-nav-link {% if 'user_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-people"></i><span>{% trans "User Management" %}</span>
+            </a>
+            <a href="{% url 'administrator:farmer_list' %}" class="sfp-nav-link {% if 'farmer_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-person-lines-fill"></i><span>{% trans "Farmers" %}</span>
+            </a>
+            <a href="{% url 'administrator:officer_list' %}" class="sfp-nav-link {% if 'officer_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-person-badge"></i><span>{% trans "Agricultural Officers" %}</span>
+            </a>
+            <div class="sfp-sidebar-section-label">{% trans "Monitoring & Reports" %}</div>
+            <a href="{% url 'administrator:crop_list' %}" class="sfp-nav-link {% if 'crop_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-flower2"></i><span>{% trans "Crop Monitoring" %}</span>
+            </a>
+            <a href="{% url 'administrator:activity_list' %}" class="sfp-nav-link {% if 'activity_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-calendar-check"></i><span>{% trans "Farm Activities" %}</span>
+            </a>
+            <a href="{% url 'administrator:advisory_list' %}" class="sfp-nav-link {% if 'advisory_' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-megaphone"></i><span>{% trans "Advisory Management" %}</span>
+            </a>
+            <a href="{% url 'administrator:reports' %}" class="sfp-nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+                <i class="bi bi-bar-chart-line"></i><span>{% trans "Reports" %}</span>
+            </a>
+            <div class="sfp-sidebar-section-label">{% trans "Account" %}</div>
+            <a href="{% url 'administrator:profile' %}" class="sfp-nav-link {% if 'profile' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-person-vcard"></i><span>{% trans "My Profile" %}</span>
+            </a>
+            <div class="mt-auto pt-3 border-top">
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                        <i class="bi bi-box-arrow-right me-2"></i>{% trans "Logout" %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Administrator Content -->
-    <section class="col-lg-9">
+    <main class="sfp-workspace">
+        {% if messages %}
+            <div class="mb-3">
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show shadow-sm d-flex align-items-center gap-2" role="alert">
+                        <i class="bi {% if message.tags == 'error' %}bi-exclamation-triangle-fill{% elif message.tags == 'success' %}bi-check-circle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+                        <div>{{ message }}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% block admin_content %}{% endblock %}
-    </section>
+    </main>
 </div>
 {% endblock %}

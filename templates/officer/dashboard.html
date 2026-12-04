@@ -4,80 +4,93 @@
 {% block title %}Agricultural Officer Dashboard | Smart Farmer Portal{% endblock %}
 
 {% block officer_content %}
-<!-- Welcome & Quick Actions -->
-<div class="card sfp-card shadow-sm mb-4">
-    <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-        <div>
-            <h1 class="h4 fw-bold text-success mb-1">
-                {% trans "Welcome" %}, {{ current_user.full_name }}!
-            </h1>
-            <p class="text-muted mb-0 small">
-                {% trans "Agricultural Officer" %} &bull; {{ current_user.email }}
-            </p>
-        </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="{% url 'officer:advisory_add' %}" class="btn btn-success btn-sm">
-                <i class="bi bi-plus-circle me-1"></i>{% trans "Create New Advisory" %}
-            </a>
-            <a href="{% url 'officer:advisory_list' %}" class="btn btn-outline-success btn-sm">
-                <i class="bi bi-megaphone me-1"></i>{% trans "View All Advisories" %}
-            </a>
-            <a href="{% url 'officer:advisory_list' %}?status=published" class="btn btn-outline-success btn-sm">
-                <i class="bi bi-check-circle me-1"></i>{% trans "View Published Advisories" %}
-            </a>
-            <a href="{% url 'officer:advisory_list' %}?status=draft" class="btn btn-outline-success btn-sm">
-                <i class="bi bi-file-earmark-text me-1"></i>{% trans "View Draft Advisories" %}
-            </a>
-            <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-person me-1"></i>{% trans "My Profile" %}
-            </a>
-        </div>
+<!-- Page Header & Quick Actions -->
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title">{% trans "Welcome" %}, {{ current_user.full_name }}!</h1>
+        <p class="sfp-page-subtitle">
+            <i class="bi bi-patch-check text-success me-1"></i>{% trans "Agricultural Officer" %} &bull; {{ current_user.email }}
+        </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'officer:advisory_add' %}" class="btn btn-success btn-sm">
+            <i class="bi bi-plus-circle me-1"></i>{% trans "Create New Advisory" %}
+        </a>
+        <a href="{% url 'officer:advisory_list' %}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-megaphone me-1"></i>{% trans "View All Advisories" %}
+        </a>
+        <a href="{% url 'officer:advisory_list' %}?status=published" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-check-circle me-1"></i>{% trans "View Published Advisories" %}
+        </a>
+        <a href="{% url 'officer:advisory_list' %}?status=draft" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-file-earmark-text me-1"></i>{% trans "View Draft Advisories" %}
+        </a>
+        <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-person me-1"></i>{% trans "My Profile" %}
+        </a>
     </div>
 </div>
 
-<!-- Summary Cards -->
+<!-- Advisory KPI Cards -->
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-3">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Total Advisories" %}</span>
-                    <i class="bi bi-megaphone text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-forest p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Total Advisories" %}</div>
+                    <div class="sfp-stat-value">{{ stats.total_advisories }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.total_advisories }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-megaphone"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small">
+                <a href="{% url 'officer:advisory_list' %}" class="text-decoration-none fw-medium">Manage all <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Published Advisories" %}</span>
-                    <i class="bi bi-check-circle text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-leaf p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Published Advisories" %}</div>
+                    <div class="sfp-stat-value">{{ stats.published_advisories }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.published_advisories }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-check-circle"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small">
+                <a href="{% url 'officer:advisory_list' %}?status=published" class="text-decoration-none fw-medium">View published <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Draft Advisories" %}</span>
-                    <i class="bi bi-file-earmark-text text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-gold p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Draft Advisories" %}</div>
+                    <div class="sfp-stat-value">{{ stats.draft_advisories }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.draft_advisories }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-file-earmark-text"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small">
+                <a href="{% url 'officer:advisory_list' %}?status=draft" class="text-decoration-none fw-medium">Review drafts <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Crop Categories Covered" %}</span>
-                    <i class="bi bi-flower2 text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-forest p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Crop Categories Covered" %}</div>
+                    <div class="sfp-stat-value">{{ stats.crop_categories_covered }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.crop_categories_covered }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-flower2"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small text-muted">
+                Distinct crops advised
             </div>
         </div>
     </div>
@@ -86,22 +99,22 @@
 <!-- Recently Created & Recently Published Advisories -->
 <div class="row g-4 mb-4">
     <div class="col-lg-6">
-        <div class="card sfp-card shadow-sm h-100">
-            <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
-                <h2 class="h6 fw-bold text-success mb-0">{% trans "Recently Created Advisories" %}</h2>
-                <a href="{% url 'officer:advisory_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none">View All</a>
+        <div class="card sfp-card h-100">
+            <div class="card-header sfp-card-header d-flex justify-content-between align-items-center">
+                <h2 class="sfp-card-title"><i class="bi bi-clock-history text-success me-2"></i>{% trans "Recently Created Advisories" %}</h2>
+                <a href="{% url 'officer:advisory_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none fw-semibold">View All</a>
             </div>
             <div class="card-body p-0">
                 {% if recent_created %}
                     <div class="list-group list-group-flush">
                         {% for adv in recent_created %}
                             <a href="{% url 'officer:advisory_detail' adv.id %}" class="list-group-item list-group-item-action">
-                                <div class="d-flex justify-content-between align-items-start">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
                                     <div>
                                         <div class="fw-semibold text-success">{{ adv.title }}</div>
                                         <small class="text-muted">{{ adv.crop_name }} &bull; {{ adv.season }}</small>
                                     </div>
-                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">
+                                    <span class="badge {% if adv.status == 'published' %}badge-forest-soft{% else %}badge-gold-soft{% endif %} text-capitalize">
                                         {{ adv.status }}
                                     </span>
                                 </div>
@@ -109,8 +122,11 @@
                         {% endfor %}
                     </div>
                 {% else %}
-                    <div class="p-4 text-center text-muted small">
-                        No advisories created yet. <a href="{% url 'officer:advisory_add' %}" class="text-success">Create your first advisory</a>.
+                    <div class="sfp-empty-state">
+                        <div class="sfp-empty-icon"><i class="bi bi-megaphone"></i></div>
+                        <div class="fw-semibold mb-1">No advisories created yet</div>
+                        <p class="text-muted small mb-3">Create crop guidance or pest alerts for farmers.</p>
+                        <a href="{% url 'officer:advisory_add' %}" class="btn btn-success btn-sm">Create your first advisory</a>
                     </div>
                 {% endif %}
             </div>
@@ -118,29 +134,31 @@
     </div>
 
     <div class="col-lg-6">
-        <div class="card sfp-card shadow-sm h-100">
-            <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
-                <h2 class="h6 fw-bold text-success mb-0">{% trans "Recently Published Advisories" %}</h2>
-                <a href="{% url 'officer:advisory_list' %}?status=published" class="btn btn-link btn-sm text-success p-0 text-decoration-none">View Published</a>
+        <div class="card sfp-card h-100">
+            <div class="card-header sfp-card-header d-flex justify-content-between align-items-center">
+                <h2 class="sfp-card-title"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Recently Published Advisories" %}</h2>
+                <a href="{% url 'officer:advisory_list' %}?status=published" class="btn btn-link btn-sm text-success p-0 text-decoration-none fw-semibold">View Published</a>
             </div>
             <div class="card-body p-0">
                 {% if recent_published %}
                     <div class="list-group list-group-flush">
                         {% for adv in recent_published %}
                             <a href="{% url 'officer:advisory_detail' adv.id %}" class="list-group-item list-group-item-action">
-                                <div class="d-flex justify-content-between align-items-start">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
                                     <div>
                                         <div class="fw-semibold text-success">{{ adv.title }}</div>
                                         <small class="text-muted">{{ adv.crop_name }} &bull; Valid until {{ adv.valid_until|date:"d M Y" }}</small>
                                     </div>
-                                    <span class="badge bg-success-subtle text-success">Published</span>
+                                    <span class="badge badge-leaf-soft">Published</span>
                                 </div>
                             </a>
                         {% endfor %}
                     </div>
                 {% else %}
-                    <div class="p-4 text-center text-muted small">
-                        No published advisories yet.
+                    <div class="sfp-empty-state">
+                        <div class="sfp-empty-icon"><i class="bi bi-check-circle"></i></div>
+                        <div class="fw-semibold mb-1">No published advisories yet</div>
+                        <p class="text-muted small mb-0">Publish a draft advisory to make it visible to farmers.</p>
                     </div>
                 {% endif %}
             </div>
@@ -149,16 +167,16 @@
 </div>
 
 <!-- Advisory Management Table -->
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
-        <h2 class="h6 fw-bold text-success mb-0">{% trans "Advisory Summary" %}</h2>
+<div class="card sfp-card">
+    <div class="card-header sfp-card-header d-flex justify-content-between align-items-center">
+        <h2 class="sfp-card-title"><i class="bi bi-table text-success me-2"></i>{% trans "Advisory Summary" %}</h2>
         <a href="{% url 'officer:advisory_list' %}" class="btn btn-success btn-sm">Manage All</a>
     </div>
     <div class="card-body p-0">
         {% if recent_created %}
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 small">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>Advisory Title</th>
                             <th>Crop Name</th>
@@ -179,7 +197,7 @@
                                 <td>{{ adv.growth_stage }}</td>
                                 <td>{{ adv.valid_from|date:"d M Y" }} – {{ adv.valid_until|date:"d M Y" }}</td>
                                 <td>
-                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">
+                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}badge-gold-soft{% endif %} text-capitalize">
                                         {{ adv.status }}
                                     </span>
                                 </td>
@@ -218,8 +236,11 @@
                 </table>
             </div>
         {% else %}
-            <div class="p-4 text-center text-muted small">
-                No advisories available. Click <strong>Create New Advisory</strong> to get started.
+            <div class="sfp-empty-state">
+                <div class="sfp-empty-icon"><i class="bi bi-file-earmark-plus"></i></div>
+                <div class="fw-semibold mb-1">No advisories available</div>
+                <p class="text-muted small mb-3">Click <strong>Create New Advisory</strong> to get started.</p>
+                <a href="{% url 'officer:advisory_add' %}" class="btn btn-success btn-sm">Create New Advisory</a>
             </div>
         {% endif %}
     </div>

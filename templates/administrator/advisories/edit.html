@@ -4,61 +4,72 @@
 {% block title %}Edit Advisory | Smart Farmer Portal{% endblock %}
 
 {% block admin_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-pencil-square me-2"></i>Edit Advisory
-        </h1>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:admin_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'administrator:advisory_list' %}">Advisory Management</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit Advisory</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-pencil-square text-success me-2"></i>Edit Advisory</h1>
     </div>
+    <div>
+        <a href="{% url 'administrator:advisory_detail' advisory.id %}" class="btn btn-outline-secondary btn-sm">Back</a>
+    </div>
+</div>
+
+<div class="card sfp-card">
     <div class="card-body p-4">
         <form method="post" class="needs-validation" novalidate>
             {% csrf_token %}
             <div class="row g-3">
                 <div class="col-md-8">
-                    <label for="title" class="form-label fw-semibold">Advisory Title</label>
+                    <label for="title" class="form-label">Advisory Title <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" id="title" name="title" value="{{ form_data.title }}" required>
                 </div>
                 <div class="col-md-4">
-                    <label for="status" class="form-label fw-semibold">Status</label>
+                    <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
                     <select class="form-select" id="status" name="status" required>
                         <option value="draft" {% if form_data.status == "draft" %}selected{% endif %}>Draft</option>
                         <option value="published" {% if form_data.status == "published" %}selected{% endif %}>Published</option>
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label for="crop_name" class="form-label fw-semibold">Crop Name</label>
+                    <label for="crop_name" class="form-label">Crop Name <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" id="crop_name" name="crop_name" value="{{ form_data.crop_name }}" required>
                 </div>
                 <div class="col-md-4">
-                    <label for="crop_variety" class="form-label fw-semibold">Crop Variety (Optional)</label>
+                    <label for="crop_variety" class="form-label">Crop Variety (Optional)</label>
                     <input type="text" class="form-control" id="crop_variety" name="crop_variety" value="{{ form_data.crop_variety }}">
                 </div>
                 <div class="col-md-4">
-                    <label for="season" class="form-label fw-semibold">Season</label>
+                    <label for="season" class="form-label">Season <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" id="season" name="season" value="{{ form_data.season }}" required>
                 </div>
                 <div class="col-md-4">
-                    <label for="growth_stage" class="form-label fw-semibold">Growth Stage</label>
+                    <label for="growth_stage" class="form-label">Growth Stage <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" id="growth_stage" name="growth_stage" value="{{ form_data.growth_stage }}" required>
                 </div>
                 <div class="col-md-4">
-                    <label for="valid_from" class="form-label fw-semibold">Valid From</label>
+                    <label for="valid_from" class="form-label">Valid From <span class="text-danger">*</span></label>
                     <input type="date" class="form-control" id="valid_from" name="valid_from" value="{{ form_data.valid_from }}" required>
                 </div>
                 <div class="col-md-4">
-                    <label for="valid_until" class="form-label fw-semibold">Valid Until</label>
+                    <label for="valid_until" class="form-label">Valid Until <span class="text-danger">*</span></label>
                     <input type="date" class="form-control" id="valid_until" name="valid_until" value="{{ form_data.valid_until }}" required>
                 </div>
                 <div class="col-12">
-                    <label for="recommendations" class="form-label fw-semibold">Recommendations</label>
+                    <label for="recommendations" class="form-label">Recommendations <span class="text-danger">*</span></label>
                     <textarea class="form-control" id="recommendations" name="recommendations" rows="4" required>{{ form_data.recommendations }}</textarea>
                 </div>
                 <div class="col-12">
-                    <label for="precautions" class="form-label fw-semibold">Precautions</label>
+                    <label for="precautions" class="form-label">Precautions <span class="text-danger">*</span></label>
                     <textarea class="form-control" id="precautions" name="precautions" rows="3" required>{{ form_data.precautions }}</textarea>
                 </div>
             </div>
-            <div class="d-flex justify-content-between mt-4">
+            <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
                 <a href="{% url 'administrator:advisory_detail' advisory.id %}" class="btn btn-outline-secondary">Cancel</a>
                 <button type="submit" class="btn btn-success">Save Advisory</button>
             </div>

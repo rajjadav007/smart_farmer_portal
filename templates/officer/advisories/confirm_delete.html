@@ -3,12 +3,20 @@
 {% block title %}Delete Advisory | Smart Farmer Portal{% endblock %}
 
 {% block officer_content %}
-<div class="card sfp-card shadow-sm border-danger">
-    <div class="card-header bg-danger-subtle text-danger py-3">
-        <h1 class="h5 fw-bold mb-0">
-            <i class="bi bi-exclamation-triangle me-2"></i>Confirm Delete Advisory
-        </h1>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:officer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'officer:advisory_list' %}">Advisories</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Delete Advisory</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Confirm Delete Advisory</h1>
     </div>
+</div>
+
+<div class="card sfp-card border-danger-subtle">
     <div class="card-body p-4">
         <p class="mb-3">
             Are you sure you want to permanently delete the advisory
@@ -19,12 +27,12 @@
         </p>
         <form method="post" class="d-flex gap-2">
             {% csrf_token %}
-            <button type="submit" class="btn btn-danger">
-                <i class="bi bi-trash me-1"></i>Yes, Delete Advisory
-            </button>
             <a href="{% url 'officer:advisory_detail' advisory.id %}" class="btn btn-outline-secondary">
                 Cancel
             </a>
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>Yes, Delete Advisory
+            </button>
         </form>
     </div>
 </div>

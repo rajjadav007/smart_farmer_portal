@@ -4,47 +4,65 @@
 {% block title %}{% if is_edit %}Edit Officer{% else %}Add Officer{% endif %} | Smart Farmer Portal{% endblock %}
 
 {% block admin_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-person-badge me-2"></i>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:admin_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'administrator:officer_list' %}">Agricultural Officers</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{% if is_edit %}Edit Officer{% else %}Add Officer{% endif %}</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title">
+            <i class="bi bi-person-badge text-success me-2"></i>
             {% if is_edit %}Edit Agricultural Officer{% else %}Create Agricultural Officer Account{% endif %}
         </h1>
     </div>
+    <div>
+        <a href="{% if is_edit %}{% url 'administrator:officer_detail' officer.id %}{% else %}{% url 'administrator:officer_list' %}{% endif %}" class="btn btn-outline-secondary btn-sm">Back</a>
+    </div>
+</div>
+
+<div class="card sfp-card">
     <div class="card-body p-4">
         <form method="post" class="needs-validation" novalidate>
             {% csrf_token %}
-            <div class="mb-3">
-                <label for="full_name" class="form-label fw-semibold">Full Name</label>
-                <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.full_name|default:'' }}" required>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="full_name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.full_name|default:'' }}" required>
+                    <div class="invalid-feedback">Full name is required.</div>
+                </div>
+                {% if is_edit %}
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control bg-light" value="{{ officer.email }}" disabled>
+                    </div>
+                {% else %}
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ form_data.email|default:'' }}" required>
+                        <div class="invalid-feedback">Valid email is required.</div>
+                    </div>
+                {% endif %}
+                <div class="col-md-6">
+                    <label for="mobile" class="form-label">Mobile Number (Optional)</label>
+                    <input type="text" class="form-control" id="mobile" name="mobile" value="{{ form_data.mobile|default:'' }}" placeholder="10-digit mobile number">
+                </div>
+                {% if not is_edit %}
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" id="password" name="password" minlength="8" required>
+                        <div class="form-text">Minimum 8 characters with at least one letter and one number.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="confirm_password" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="8" required>
+                    </div>
+                {% endif %}
             </div>
-            {% if is_edit %}
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Email</label>
-                    <input type="email" class="form-control" value="{{ officer.email }}" disabled>
-                </div>
-            {% else %}
-                <div class="mb-3">
-                    <label for="email" class="form-label fw-semibold">Email Address</label>
-                    <input type="email" class="form-control" id="email" name="email" value="{{ form_data.email|default:'' }}" required>
-                </div>
-            {% endif %}
-            <div class="mb-3">
-                <label for="mobile" class="form-label fw-semibold">Mobile Number (Optional)</label>
-                <input type="text" class="form-control" id="mobile" name="mobile" value="{{ form_data.mobile|default:'' }}" placeholder="10-digit mobile number">
-            </div>
-            {% if not is_edit %}
-                <div class="mb-3">
-                    <label for="password" class="form-label fw-semibold">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" minlength="8" required>
-                    <div class="form-text">Minimum 8 characters with at least one letter and one number.</div>
-                </div>
-                <div class="mb-3">
-                    <label for="confirm_password" class="form-label fw-semibold">Confirm Password</label>
-                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="8" required>
-                </div>
-            {% endif %}
-            <div class="d-flex justify-content-between">
+            <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
                 <a href="{% if is_edit %}{% url 'administrator:officer_detail' officer.id %}{% else %}{% url 'administrator:officer_list' %}{% endif %}" class="btn btn-outline-secondary">Cancel</a>
                 <button type="submit" class="btn btn-success">
                     {% if is_edit %}Save Changes{% else %}Create Officer{% endif %}

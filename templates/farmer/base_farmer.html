@@ -1,68 +1,106 @@
 {% extends "base.html" %}
 {% load i18n %}
 
+{% block body_class %}sfp-farmer-theme{% endblock %}
+
+{% block mobile_sidebar_toggle %}
+<button class="btn btn-outline-light btn-sm d-lg-none sfp-mobile-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#farmerSidebarOffcanvas" aria-controls="farmerSidebarOffcanvas" aria-label="Toggle Farmer Menu">
+    <i class="bi bi-list fs-5"></i>
+</button>
+{% endblock %}
+
 {% block nav_items %}
-<li class="nav-item">
-    <a class="nav-link text-white" href="{% url 'farmers:profile' %}">
-        <i class="bi bi-person-circle me-1"></i>{{ current_user.full_name|default:request.session.user_name }}
+<li class="nav-item d-flex align-items-center gap-2 me-lg-2">
+    <a class="nav-link text-white fw-medium px-2 d-flex align-items-center gap-2" href="{% url 'farmers:profile' %}">
+        <i class="bi bi-person-circle fs-6"></i>
+        <span>{{ current_user.full_name|default:request.session.user_name }}</span>
     </a>
+    <span class="sfp-role-pill text-uppercase">Farmer</span>
 </li>
 <li class="nav-item">
     <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
         {% csrf_token %}
-        <button type="submit" class="btn btn-outline-light btn-sm">
-            <i class="bi bi-box-arrow-right me-1"></i>{% trans "Logout" %}
+        <button type="submit" class="btn btn-outline-light btn-sm sfp-logout-btn">
+            <i class="bi bi-box-arrow-right me-1"></i><span>{% trans "Logout" %}</span>
         </button>
     </form>
 </li>
 {% endblock %}
 
-{% block content %}
-<div class="row g-4">
-    <!-- Responsive Sidebar -->
-    <aside class="col-lg-3">
-        <div class="card sfp-card shadow-sm sfp-sidebar">
-            <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-                <span class="fw-bold text-success">
-                    <i class="bi bi-grid-1x2 me-2"></i>{% trans "Farmer Menu" %}
-                </span>
-                <button class="btn btn-sm btn-outline-success d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#farmerSidebarMenu" aria-expanded="true" aria-controls="farmerSidebarMenu">
-                    <i class="bi bi-list"></i>
-                </button>
-            </div>
-            <div class="collapse show d-lg-block" id="farmerSidebarMenu">
-                <div class="list-group list-group-flush">
-                    <a href="{% url 'dashboard:farmer_dashboard' %}" class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'farmer_dashboard' %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-speedometer2 me-2"></i>{% trans "Dashboard" %}
-                    </a>
-                    <a href="{% url 'farmers:profile' %}" class="list-group-item list-group-item-action {% if request.resolver_match.app_name == 'farmers' %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-person-vcard me-2"></i>{% trans "My Profile" %}
-                    </a>
-                    <a href="{% url 'crops:list' %}" class="list-group-item list-group-item-action {% if request.resolver_match.app_name == 'crops' %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-flower2 me-2"></i>{% trans "My Crops" %}
-                    </a>
-                    <a href="{% url 'activities:list' %}" class="list-group-item list-group-item-action {% if request.resolver_match.app_name == 'activities' %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-calendar2-check me-2"></i>{% trans "Farm Activities" %}
-                    </a>
-                    <a href="{% url 'advisories:list' %}" class="list-group-item list-group-item-action {% if request.resolver_match.app_name == 'advisories' %}active bg-success border-success{% endif %}">
-                        <i class="bi bi-megaphone me-2"></i>{% trans "Crop Advisories" %}
-                    </a>
-                    <div class="list-group-item">
-                        <form method="post" action="{% url 'accounts:logout' %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-outline-danger btn-sm w-100 text-start">
-                                <i class="bi bi-box-arrow-right me-2"></i>{% trans "Logout" %}
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+{% block app_layout %}
+<div class="sfp-shell">
+    <!-- Desktop Left Sidebar (232px fixed width) -->
+    <aside class="d-none d-lg-block sfp-sidebar-desktop" aria-label="Farmer navigation">
+        <div class="sfp-sidebar-inner">
+            <div class="sfp-sidebar-section-label">{% trans "Overview" %}</div>
+            <a href="{% url 'dashboard:farmer_dashboard' %}" class="sfp-nav-link {% if request.resolver_match.url_name == 'farmer_dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i><span>{% trans "Dashboard" %}</span>
+            </a>
+
+            <div class="sfp-sidebar-section-label">{% trans "Farm Management" %}</div>
+            <a href="{% url 'crops:list' %}" class="sfp-nav-link {% if request.resolver_match.app_name == 'crops' %}active{% endif %}">
+                <i class="bi bi-flower2"></i><span>{% trans "My Crops" %}</span>
+            </a>
+            <a href="{% url 'activities:list' %}" class="sfp-nav-link {% if request.resolver_match.app_name == 'activities' %}active{% endif %}">
+                <i class="bi bi-calendar2-check"></i><span>{% trans "Farm Activities" %}</span>
+            </a>
+
+            <div class="sfp-sidebar-section-label">{% trans "Advisory & Account" %}</div>
+            <a href="{% url 'advisories:list' %}" class="sfp-nav-link {% if request.resolver_match.app_name == 'advisories' %}active{% endif %}">
+                <i class="bi bi-megaphone"></i><span>{% trans "Crop Advisories" %}</span>
+            </a>
+            <a href="{% url 'farmers:profile' %}" class="sfp-nav-link {% if request.resolver_match.app_name == 'farmers' %}active{% endif %}">
+                <i class="bi bi-person-vcard"></i><span>{% trans "My Profile" %}</span>
+            </a>
         </div>
     </aside>
 
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start d-lg-none sfp-offcanvas" tabindex="-1" id="farmerSidebarOffcanvas" aria-labelledby="farmerSidebarOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h2 class="offcanvas-title h6 fw-bold mb-0 sfp-offcanvas-title" id="farmerSidebarOffcanvasLabel">
+                <i class="bi bi-grid-1x2 me-2"></i>{% trans "Farmer Menu" %}
+            </h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="sfp-sidebar-section-label">{% trans "Overview" %}</div>
+            <a href="{% url 'dashboard:farmer_dashboard' %}" class="sfp-nav-link {% if request.resolver_match.url_name == 'farmer_dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i><span>{% trans "Dashboard" %}</span>
+            </a>
+            <div class="sfp-sidebar-section-label">{% trans "Farm Management" %}</div>
+            <a href="{% url 'crops:list' %}" class="sfp-nav-link {% if request.resolver_match.app_name == 'crops' %}active{% endif %}">
+                <i class="bi bi-flower2"></i><span>{% trans "My Crops" %}</span>
+            </a>
+            <a href="{% url 'activities:list' %}" class="sfp-nav-link {% if request.resolver_match.app_name == 'activities' %}active{% endif %}">
+                <i class="bi bi-calendar2-check"></i><span>{% trans "Farm Activities" %}</span>
+            </a>
+            <div class="sfp-sidebar-section-label">{% trans "Advisory & Account" %}</div>
+            <a href="{% url 'advisories:list' %}" class="sfp-nav-link {% if request.resolver_match.app_name == 'advisories' %}active{% endif %}">
+                <i class="bi bi-megaphone"></i><span>{% trans "Crop Advisories" %}</span>
+            </a>
+            <a href="{% url 'farmers:profile' %}" class="sfp-nav-link {% if request.resolver_match.app_name == 'farmers' %}active{% endif %}">
+                <i class="bi bi-person-vcard"></i><span>{% trans "My Profile" %}</span>
+            </a>
+        </div>
+    </div>
+
     <!-- Main Farmer Content -->
-    <section class="col-lg-9">
-        {% block farmer_content %}{% endblock %}
-    </section>
+    <main class="sfp-workspace">
+        <div class="sfp-container">
+            {% if messages %}
+                <div class="mb-4">
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show shadow-sm d-flex align-items-center gap-2" role="alert">
+                            <i class="bi {% if message.tags == 'error' %}bi-exclamation-triangle-fill{% elif message.tags == 'success' %}bi-check-circle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+                            <div>{{ message }}</div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block farmer_content %}{% endblock %}
+        </div>
+    </main>
 </div>
 {% endblock %}

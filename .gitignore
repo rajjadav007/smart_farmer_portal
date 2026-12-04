@@ -34,3 +34,6 @@ staticfiles/
 *.swo
 .DS_Store
 Thumbs.db
+
+# Local brag output
+brag-output/

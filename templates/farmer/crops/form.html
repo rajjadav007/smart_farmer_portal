@@ -3,31 +3,50 @@
 {% block title %}{% if is_edit %}Edit Crop{% else %}Add Crop{% endif %} | Smart Farmer Portal{% endblock %}
 
 {% block farmer_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-flower2 me-2"></i>{% if is_edit %}Edit Crop{% else %}Add New Crop{% endif %}
-        </h1>
-        <a href="{% url 'crops:list' %}" class="btn btn-outline-secondary btn-sm">Back to Crops</a>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:farmer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'crops:list' %}">My Crops</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{% if is_edit %}Edit Crop{% else %}Add New Crop{% endif %}</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-flower2 text-success me-2"></i>{% if is_edit %}Edit Crop{% else %}Add New Crop{% endif %}</h1>
+        <p class="sfp-page-subtitle">Enter crop variety, cultivated area, sowing date, and expected harvest schedule</p>
+    </div>
+    <div>
+        <a href="{% url 'crops:list' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Back to Crops
+        </a>
+    </div>
+</div>
+
+<div class="card sfp-card">
+    <div class="card-header sfp-card-header">
+        <h2 class="sfp-card-title">Crop Details</h2>
     </div>
     <div class="card-body p-4">
         <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
             {% csrf_token %}
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label for="crop_name" class="form-label fw-semibold">Crop Name <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="crop_name" name="crop_name" value="{{ form_data.crop_name|default:'' }}" required>
+                    <label for="crop_name" class="form-label">Crop Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="crop_name" name="crop_name" value="{{ form_data.crop_name|default:'' }}" placeholder="e.g., Paddy, Ragi, Maize" required>
+                    <div class="invalid-feedback">Crop name is required.</div>
                 </div>
                 <div class="col-md-6">
-                    <label for="variety" class="form-label fw-semibold">Crop Variety <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="variety" name="variety" value="{{ form_data.variety|default:'' }}" required>
+                    <label for="variety" class="form-label">Crop Variety <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="variety" name="variety" value="{{ form_data.variety|default:'' }}" placeholder="e.g., Sona Masoori, IR-64" required>
+                    <div class="invalid-feedback">Crop variety is required.</div>
                 </div>
                 <div class="col-md-4">
-                    <label for="cultivated_area" class="form-label fw-semibold">Cultivated Area <span class="text-danger">*</span></label>
+                    <label for="cultivated_area" class="form-label">Cultivated Area <span class="text-danger">*</span></label>
                     <input type="number" step="0.01" min="0.01" class="form-control" id="cultivated_area" name="cultivated_area" value="{{ form_data.cultivated_area|default:'' }}" required>
+                    <div class="invalid-feedback">Enter a valid cultivated area.</div>
                 </div>
                 <div class="col-md-4">
-                    <label for="area_unit" class="form-label fw-semibold">Area Unit <span class="text-danger">*</span></label>
+                    <label for="area_unit" class="form-label">Area Unit <span class="text-danger">*</span></label>
                     <select class="form-select" id="area_unit" name="area_unit" required>
                         {% for unit in area_units %}
                             <option value="{{ unit }}" {% if form_data.area_unit == unit %}selected{% endif %}>{{ unit|title }}</option>
@@ -35,23 +54,26 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label for="season" class="form-label fw-semibold">Season <span class="text-danger">*</span></label>
+                    <label for="season" class="form-label">Season <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" id="season" name="season" value="{{ form_data.season|default:'' }}" placeholder="e.g., Kharif, Rabi, Summer" required>
+                    <div class="invalid-feedback">Season is required.</div>
                 </div>
                 <div class="col-md-4">
-                    <label for="sowing_date" class="form-label fw-semibold">Sowing Date <span class="text-danger">*</span></label>
+                    <label for="sowing_date" class="form-label">Sowing Date <span class="text-danger">*</span></label>
                     <input type="date" class="form-control" id="sowing_date" name="sowing_date" value="{{ form_data.sowing_date|default:'' }}" required>
+                    <div class="invalid-feedback">Sowing date is required.</div>
                 </div>
                 <div class="col-md-4">
-                    <label for="expected_harvest_date" class="form-label fw-semibold">Expected Harvest Date <span class="text-danger">*</span></label>
+                    <label for="expected_harvest_date" class="form-label">Expected Harvest Date <span class="text-danger">*</span></label>
                     <input type="date" class="form-control" id="expected_harvest_date" name="expected_harvest_date" value="{{ form_data.expected_harvest_date|default:'' }}" required>
+                    <div class="invalid-feedback">Expected harvest date must be on or after sowing date.</div>
                 </div>
                 <div class="col-md-4">
-                    <label for="actual_harvest_date" class="form-label fw-semibold">Actual Harvest Date (Optional)</label>
+                    <label for="actual_harvest_date" class="form-label">Actual Harvest Date (Optional)</label>
                     <input type="date" class="form-control" id="actual_harvest_date" name="actual_harvest_date" value="{{ form_data.actual_harvest_date|default:'' }}">
                 </div>
                 <div class="col-md-6">
-                    <label for="status" class="form-label fw-semibold">Crop Status <span class="text-danger">*</span></label>
+                    <label for="status" class="form-label">Crop Status <span class="text-danger">*</span></label>
                     <select class="form-select" id="status" name="status" required>
                         {% for val, label in status_choices %}
                             <option value="{{ val }}" {% if form_data.status == val %}selected{% endif %}>{{ label }}</option>
@@ -59,16 +81,16 @@
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label for="image" class="form-label fw-semibold">Crop Image (Optional)</label>
+                    <label for="image" class="form-label">Crop Image (Optional)</label>
                     <input type="file" class="form-control" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
                     <div class="form-text">JPG, PNG, or WEBP up to 5 MB.</div>
                 </div>
                 <div class="col-12">
-                    <label for="description" class="form-label fw-semibold">Description</label>
-                    <textarea class="form-control" id="description" name="description" rows="3">{{ form_data.description|default:'' }}</textarea>
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3" placeholder="Soil notes, irrigation method, or remarks...">{{ form_data.description|default:'' }}</textarea>
                 </div>
             </div>
-            <div class="mt-4 d-flex justify-content-end gap-2">
+            <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
                 <a href="{% url 'crops:list' %}" class="btn btn-outline-secondary">Cancel</a>
                 <button type="submit" class="btn btn-success">
                     <i class="bi bi-check-lg me-1"></i>{% if is_edit %}Update Crop{% else %}Save Crop{% endif %}

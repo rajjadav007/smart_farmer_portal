@@ -3,43 +3,59 @@
 {% block title %}Edit Profile | Smart Farmer Portal{% endblock %}
 
 {% block officer_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-pencil-square me-2"></i>Edit Officer Profile
-        </h1>
-        <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary btn-sm">Back to Profile</a>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:officer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'officer:profile' %}">My Profile</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit Profile</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-pencil-square text-success me-2"></i>Edit Officer Profile</h1>
+        <p class="sfp-page-subtitle">Update your name and contact number</p>
+    </div>
+    <div>
+        <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Back to Profile
+        </a>
+    </div>
+</div>
+
+<div class="card sfp-card">
+    <div class="card-header sfp-card-header">
+        <h2 class="sfp-card-title">Officer Information</h2>
     </div>
     <div class="card-body p-4">
         <form method="post" class="needs-validation" novalidate>
             {% csrf_token %}
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label for="full_name" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                    <label for="full_name" class="form-label">Full Name <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" id="full_name" name="full_name" value="{{ profile.full_name|default:'' }}" required>
                     <div class="invalid-feedback">Full name is required.</div>
                 </div>
                 <div class="col-md-6">
-                    <label for="email" class="form-label fw-semibold">Email Address</label>
+                    <label for="email" class="form-label">Email Address</label>
                     <input type="email" class="form-control bg-light" id="email" value="{{ profile.email|default:'' }}" readonly disabled>
                     <div class="form-text">Email cannot be changed here.</div>
                 </div>
                 <div class="col-md-6">
-                    <label for="mobile" class="form-label fw-semibold">Mobile Number</label>
+                    <label for="mobile" class="form-label">Mobile Number</label>
                     <input type="text" class="form-control" id="mobile" name="mobile" value="{{ profile.mobile|default:'' }}" placeholder="10-digit mobile number (optional)">
                     <div class="form-text">Optional. Enter 10 digits if provided.</div>
                 </div>
                 <div class="col-md-6">
-                    <label for="role" class="form-label fw-semibold">Officer Role</label>
+                    <label for="role" class="form-label">Officer Role</label>
                     <input type="text" class="form-control bg-light text-capitalize" id="role" value="{{ profile.role|default:'officer' }}" readonly disabled>
                     <div class="form-text">Role and account status are managed by administrators.</div>
                 </div>
             </div>
-            <div class="mt-4 d-flex gap-2">
+            <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+                <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary">Cancel</a>
                 <button type="submit" class="btn btn-success">
                     <i class="bi bi-check-lg me-1"></i>Save Changes
                 </button>
-                <a href="{% url 'officer:profile' %}" class="btn btn-outline-secondary">Cancel</a>
             </div>
         </form>
     </div>

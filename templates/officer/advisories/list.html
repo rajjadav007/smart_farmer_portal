@@ -4,10 +4,24 @@
 {% block title %}Manage Advisories | Smart Farmer Portal{% endblock %}
 
 {% block officer_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-megaphone me-2"></i>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:officer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {% if status_filter == 'published' %}
+                        {% trans "Published Advisories" %}
+                    {% elif status_filter == 'draft' %}
+                        {% trans "Draft Advisories" %}
+                    {% else %}
+                        {% trans "All Advisories" %}
+                    {% endif %}
+                </li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title">
+            <i class="bi bi-megaphone text-success me-2"></i>
             {% if status_filter == 'published' %}
                 {% trans "Published Advisories" %}
             {% elif status_filter == 'draft' %}
@@ -16,11 +30,16 @@
                 {% trans "All Advisories" %}
             {% endif %}
         </h1>
+        <p class="sfp-page-subtitle">Search, filter, publish, or update crop advisories</p>
+    </div>
+    <div>
         <a href="{% url 'officer:advisory_add' %}" class="btn btn-success btn-sm">
             <i class="bi bi-plus-circle me-1"></i>{% trans "Create Advisory" %}
         </a>
     </div>
+</div>
 
+<div class="card sfp-card">
     <!-- Filter & Search Bar -->
     <div class="card-body border-bottom bg-light-subtle py-3">
         <form method="get" action="{% url 'officer:advisory_list' %}" class="row g-2 align-items-center">
@@ -50,7 +69,7 @@
         {% if advisories %}
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 small">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>Advisory Title</th>
                             <th>Crop Name</th>
@@ -77,7 +96,7 @@
                                 <td>{{ adv.growth_stage }}</td>
                                 <td>{{ adv.valid_from|date:"d M Y" }} – {{ adv.valid_until|date:"d M Y" }}</td>
                                 <td>
-                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">
+                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}badge-gold-soft{% endif %} text-capitalize">
                                         {{ adv.status }}
                                     </span>
                                 </td>
@@ -116,13 +135,13 @@
                 </table>
             </div>
         {% else %}
-            <div class="p-5 text-center text-muted">
-                No advisories found matching your criteria.
-                <div class="mt-2">
-                    <a href="{% url 'officer:advisory_add' %}" class="btn btn-success btn-sm">
-                        <i class="bi bi-plus-circle me-1"></i>Create New Advisory
-                    </a>
-                </div>
+            <div class="sfp-empty-state">
+                <div class="sfp-empty-icon"><i class="bi bi-megaphone"></i></div>
+                <h2 class="h6 fw-bold mb-1">No advisories found</h2>
+                <p class="text-muted small mb-3">No advisories found matching your criteria.</p>
+                <a href="{% url 'officer:advisory_add' %}" class="btn btn-success btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i>Create Advisory
+                </a>
             </div>
         {% endif %}
     </div>

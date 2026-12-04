@@ -4,25 +4,33 @@
 {% block title %}Officer Details | Smart Farmer Portal{% endblock %}
 
 {% block admin_content %}
-<div class="card sfp-card shadow-sm mb-4">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-person-badge me-2"></i>{{ officer.full_name }}
-        </h1>
-        <div class="d-flex gap-2">
-            <a href="{% url 'administrator:officer_edit' officer.id %}" class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-pencil me-1"></i>Edit
-            </a>
-            <form method="post" action="{% url 'administrator:officer_toggle_status' officer.id %}" class="d-inline">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button type="submit" class="btn btn-outline-{% if officer.is_active %}warning{% else %}success{% endif %} btn-sm">
-                    {% if officer.is_active %}Deactivate{% else %}Activate{% endif %}
-                </button>
-            </form>
-            <a href="{% url 'administrator:officer_list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
-        </div>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:admin_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'administrator:officer_list' %}">Agricultural Officers</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ officer.full_name }}</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-person-badge text-success me-2"></i>{{ officer.full_name }}</h1>
     </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'administrator:officer_edit' officer.id %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-pencil me-1"></i>Edit
+        </a>
+        <form method="post" action="{% url 'administrator:officer_toggle_status' officer.id %}" class="d-inline">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="btn btn-outline-{% if officer.is_active %}warning{% else %}success{% endif %} btn-sm">
+                {% if officer.is_active %}Deactivate{% else %}Activate{% endif %}
+            </button>
+        </form>
+        <a href="{% url 'administrator:officer_list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
+    </div>
+</div>
+
+<div class="card sfp-card mb-4">
     <div class="card-body p-4">
         <div class="row g-3">
             <div class="col-md-4"><div class="text-muted small">Email</div><div class="fw-semibold">{{ officer.email }}</div></div>
@@ -33,21 +41,21 @@
                     {% if officer.is_active %}Active{% else %}Inactive{% endif %}
                 </span>
             </div>
-            <div class="col-md-4"><div class="text-muted small">Role</div><span class="badge bg-light text-success border text-capitalize">{{ officer.role }}</span></div>
+            <div class="col-md-4"><div class="text-muted small">Role</div><span class="badge badge-leaf-soft text-capitalize">{{ officer.role }}</span></div>
             <div class="col-md-4"><div class="text-muted small">Created Date</div><div class="fw-semibold">{{ officer.created_at|date:"d M Y" }}</div></div>
         </div>
     </div>
 </div>
 
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-2">
-        <h2 class="h6 fw-bold text-success mb-0">Advisories Created ({{ advisories|length }})</h2>
+<div class="card sfp-card">
+    <div class="card-header sfp-card-header">
+        <h2 class="sfp-card-title">Advisories Created ({{ advisories|length }})</h2>
     </div>
     <div class="card-body p-0">
         {% if advisories %}
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 small">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>Title</th>
                             <th>Crop</th>
@@ -64,7 +72,7 @@
                                 <td>{{ adv.crop_name }}</td>
                                 <td>{{ adv.season }}</td>
                                 <td>
-                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">
+                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}badge-gold-soft{% endif %} text-capitalize">
                                         {{ adv.status }}
                                     </span>
                                 </td>

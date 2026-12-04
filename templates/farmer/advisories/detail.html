@@ -3,31 +3,43 @@
 {% block title %}{{ advisory.title }} | Smart Farmer Portal{% endblock %}
 
 {% block farmer_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-megaphone me-2"></i>{{ advisory.title }}
-        </h1>
-        <a href="{% url 'advisories:list' %}" class="btn btn-outline-secondary btn-sm">Back to Advisories</a>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:farmer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'advisories:list' %}">Crop Advisories</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ advisory.title }}</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-megaphone text-success me-2"></i>{{ advisory.title }}</h1>
     </div>
+    <div>
+        <a href="{% url 'advisories:list' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Back to Advisories
+        </a>
+    </div>
+</div>
+
+<div class="card sfp-card">
     <div class="card-body p-4">
-        <div class="row g-3 mb-4 small">
+        <div class="row g-3 mb-4 pb-3 border-bottom small">
             <div class="col-md-4">
-                <div class="text-muted">Crop &amp; Variety</div>
+                <div class="text-muted mb-1">Crop &amp; Variety</div>
                 <div class="fw-semibold">{{ advisory.crop_name }}{% if advisory.crop_variety %} ({{ advisory.crop_variety }}){% endif %}</div>
             </div>
             <div class="col-md-4">
-                <div class="text-muted">Season &amp; Growth Stage</div>
+                <div class="text-muted mb-1">Season &amp; Growth Stage</div>
                 <div class="fw-semibold">{{ advisory.season }} &bull; {{ advisory.growth_stage }}</div>
             </div>
             <div class="col-md-4">
-                <div class="text-muted">Validity Period</div>
+                <div class="text-muted mb-1">Validity Period</div>
                 <div class="fw-semibold">{{ advisory.valid_from|date:"d M Y" }} to {{ advisory.valid_until|date:"d M Y" }}</div>
             </div>
         </div>
 
         <div class="mb-4">
-            <h2 class="h6 fw-bold text-success">Recommendations</h2>
+            <h2 class="h6 fw-bold text-success mb-2"><i class="bi bi-check2-square me-1"></i>Recommendations</h2>
             <p class="mb-0">{{ advisory.recommendations|linebreaksbr }}</p>
         </div>
 

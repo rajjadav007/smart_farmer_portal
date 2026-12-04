@@ -4,16 +4,25 @@
 {% block title %}Agricultural Officers | Smart Farmer Portal{% endblock %}
 
 {% block admin_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-person-badge me-2"></i>{% trans "Agricultural Officers" %}
-        </h1>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:admin_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Agricultural Officers</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-person-badge text-success me-2"></i>{% trans "Agricultural Officers" %}</h1>
+        <p class="sfp-page-subtitle">Create officer accounts, edit details, and review published advisories</p>
+    </div>
+    <div>
         <a href="{% url 'administrator:officer_add' %}" class="btn btn-success btn-sm">
             <i class="bi bi-person-plus me-1"></i>{% trans "Add Agricultural Officer" %}
         </a>
     </div>
+</div>
 
+<div class="card sfp-card">
     <div class="card-body border-bottom bg-light-subtle py-3">
         <form method="get" action="{% url 'administrator:officer_list' %}" class="row g-2 align-items-center">
             <div class="col-md-8">
@@ -35,7 +44,7 @@
         {% if officers %}
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 small">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>Full Name</th>
                             <th>Email</th>
@@ -52,7 +61,7 @@
                                 <td class="fw-semibold">{{ o.full_name }}</td>
                                 <td>{{ o.email }}</td>
                                 <td>{{ o.mobile|default:"-" }}</td>
-                                <td><span class="badge bg-success-subtle text-success">{{ o.advisory_count }}</span></td>
+                                <td><span class="badge badge-forest-soft">{{ o.advisory_count }}</span></td>
                                 <td>
                                     <span class="badge {% if o.is_active %}bg-success{% else %}bg-secondary{% endif %}">
                                         {% if o.is_active %}Active{% else %}Inactive{% endif %}
@@ -81,7 +90,12 @@
             </div>
             {% include "administrator/_pagination.html" %}
         {% else %}
-            <div class="p-5 text-center text-muted">No agricultural officers found.</div>
+            <div class="sfp-empty-state">
+                <div class="sfp-empty-icon"><i class="bi bi-person-badge"></i></div>
+                <div class="fw-semibold mb-1">No agricultural officers found</div>
+                <p class="text-muted small mb-3">Add an Agricultural Officer account to manage crop advisories.</p>
+                <a href="{% url 'administrator:officer_add' %}" class="btn btn-success btn-sm">Add Agricultural Officer</a>
+            </div>
         {% endif %}
     </div>
 </div>

@@ -1,68 +1,120 @@
 {% extends "base.html" %}
 
 {% block title %}Login | Smart Farmer Portal{% endblock %}
+{% block body_class %}sfp-farmer-theme{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-7 col-lg-5">
-        <div class="card sfp-card shadow-sm">
-            <div class="card-header sfp-card-header py-3 text-center">
-                <h1 class="h4 mb-1 text-success fw-bold">
-                    <i class="bi bi-shield-lock me-2"></i><span data-i18n="login_heading">Portal Login</span>
-                </h1>
-                <p class="text-muted small mb-0">Sign in with your registered email and password</p>
-            </div>
-            <div class="card-body p-4">
-                <form method="post" action="{% url 'accounts:login' %}" class="needs-validation" novalidate>
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="email" class="form-label fw-semibold">Email Address</label>
-                        <input
-                            type="email"
-                            class="form-control"
-                            id="email"
-                            name="email"
-                            value="{{ email|default:'' }}"
-                            placeholder="farmer@example.com"
-                            required
-                            autofocus
-                        >
-                        <div class="invalid-feedback">Please enter a valid email address.</div>
+<div class="row justify-content-center align-items-center py-3 py-lg-5">
+    <div class="col-12">
+        <div class="sfp-auth-card">
+            <div class="row g-0">
+                <!-- Left Agricultural Context Panel -->
+                <div class="col-md-5 sfp-auth-aside p-4 p-lg-5 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge rounded-pill text-bg-light text-success fw-semibold mb-3 px-3 py-2">
+                            <i class="bi bi-sprout me-1"></i>Digital Agriculture Platform
+                        </span>
+                        <h2 class="h4 fw-bold text-white mb-3">
+                            Smart Farmer Support &amp; Crop Advisory Portal
+                        </h2>
+                        <p class="text-white-50 mb-4">
+                            Track your cultivated land, log daily farming activities, and receive timely crop advisories from agricultural officers.
+                        </p>
+                        <ul class="list-unstyled text-white-50 d-grid gap-2 mb-0">
+                            <li class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check-circle-fill text-warning"></i>
+                                <span>Crop &amp; land area tracking</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check-circle-fill text-warning"></i>
+                                <span>Seasonal pest &amp; weather advisories</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check-circle-fill text-warning"></i>
+                                <span>Role-based access for Farmers, Officers &amp; Admins</span>
+                            </li>
+                        </ul>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="password" class="form-label fw-semibold">Password</label>
-                        <div class="input-group">
-                            <input
-                                type="password"
-                                class="form-control"
-                                id="password"
-                                name="password"
-                                placeholder="Enter your password"
-                                required
-                            >
-                            <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Toggle password visibility">
-                                <i class="bi bi-eye"></i>
-                            </button>
-                            <div class="invalid-feedback">Password is required.</div>
+                    <div class="mt-4 pt-3 border-top border-white border-opacity-25 d-flex align-items-center gap-3">
+                        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <rect width="48" height="48" rx="12" fill="rgba(255,255,255,0.12)"/>
+                            <path d="M24 36V18" stroke="#D5A64A" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M24 26c-6 0-10-4-10-10 6 0 10 4 10 10z" fill="#718477"/>
+                            <path d="M24 22c0-6 4-10 10-10 0 6-4 10-10 10z" fill="#D5A64A"/>
+                            <path d="M14 36h20" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <div class="small">
+                            <div class="fw-semibold text-white">Empowering Growers</div>
+                            <div class="text-white-50">Simple, practical farm records</div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <a href="#forgotPasswordModal" class="small text-success text-decoration-none" data-bs-toggle="modal">
-                            Forgot password?
-                        </a>
-                        <a href="{% url 'accounts:register' %}" class="small text-success fw-semibold text-decoration-none">
-                            New farmer? Register here
-                        </a>
+                <!-- Right Login Form -->
+                <div class="col-md-7 p-4 p-lg-5 bg-white">
+                    <div class="mb-4">
+                        <h1 class="h3 fw-bold text-success mb-1">
+                            <i class="bi bi-shield-lock me-2"></i><span data-i18n="login_heading">Portal Login</span>
+                        </h1>
+                        <p class="text-muted mb-0">Sign in with your registered email and password</p>
                     </div>
 
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-success btn-lg">
-                            <i class="bi bi-box-arrow-in-right me-1"></i>Login
-                        </button>
-                    </div>
-                </form>
+                    <form method="post" action="{% url 'accounts:login' %}" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="email"
+                                    name="email"
+                                    value="{{ email|default:'' }}"
+                                    placeholder="farmer@example.com"
+                                    required
+                                    autofocus
+                                >
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-key"></i></span>
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Enter your password"
+                                    required
+                                >
+                                <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Toggle password visibility">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <div class="invalid-feedback">Password is required.</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                            <a href="#forgotPasswordModal" class="text-success text-decoration-none" data-bs-toggle="modal">
+                                Forgot password?
+                            </a>
+                            <a href="{% url 'accounts:register' %}" class="text-success fw-semibold text-decoration-none">
+                                New farmer? Register here
+                            </a>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg py-2 fw-semibold">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -71,15 +123,15 @@
 <!-- Forgot Password Placeholder Modal -->
 <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        <div class="modal-content border-0 shadow">
             <div class="modal-header bg-light">
-                <h2 class="modal-title h5 text-success" id="forgotPasswordModalLabel">
+                <h2 class="modal-title h5 text-success fw-bold" id="forgotPasswordModalLabel">
                     <i class="bi bi-info-circle me-2"></i>Password Recovery
                 </h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p class="mb-0">
+                <p class="mb-0 text-muted">
                     Self-service password reset is not yet enabled. Please contact your local Agricultural Officer or System Administrator for account assistance.
                 </p>
             </div>

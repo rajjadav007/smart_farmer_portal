@@ -3,27 +3,35 @@
 {% block title %}Crop Advisories | Smart Farmer Portal{% endblock %}
 
 {% block farmer_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-megaphone me-2"></i>Published Agricultural Advisories
-        </h1>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:farmer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Crop Advisories</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-megaphone text-success me-2"></i>Published Agricultural Advisories</h1>
+        <p class="sfp-page-subtitle">Guidance, pest alerts, and seasonal recommendations from Agricultural Officers</p>
     </div>
+</div>
+
+<div class="card sfp-card">
     <div class="card-body p-0">
         {% if advisories %}
             <div class="list-group list-group-flush">
                 {% for adv in advisories %}
                     <a href="{% url 'advisories:detail' adv.id %}" class="list-group-item list-group-item-action p-3">
-                        <div class="d-flex justify-content-between align-items-start">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2">
                             <div>
                                 <h2 class="h6 fw-bold text-success mb-1">{{ adv.title }}</h2>
-                                <p class="small text-muted mb-1">
+                                <p class="small text-muted mb-0">
                                     <strong>Crop:</strong> {{ adv.crop_name }}{% if adv.crop_variety %} ({{ adv.crop_variety }}){% endif %}
                                     &bull; <strong>Season:</strong> {{ adv.season }}
                                     &bull; <strong>Stage:</strong> {{ adv.growth_stage }}
                                 </p>
                             </div>
-                            <span class="badge bg-success-subtle text-success">
+                            <span class="badge badge-forest-soft text-nowrap">
                                 Valid {{ adv.valid_from|date:"d M Y" }} – {{ adv.valid_until|date:"d M Y" }}
                             </span>
                         </div>
@@ -31,8 +39,10 @@
                 {% endfor %}
             </div>
         {% else %}
-            <div class="p-5 text-center text-muted">
-                No published crop advisories are currently active.
+            <div class="sfp-empty-state">
+                <div class="sfp-empty-icon"><i class="bi bi-megaphone"></i></div>
+                <h2 class="h6 fw-bold mb-1">No Active Advisories</h2>
+                <p class="text-muted small mb-0">No published crop advisories are currently active.</p>
             </div>
         {% endif %}
     </div>

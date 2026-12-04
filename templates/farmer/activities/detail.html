@@ -3,19 +3,33 @@
 {% block title %}{{ activity.activity_name }} | Smart Farmer Portal{% endblock %}
 
 {% block farmer_content %}
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-calendar2-check me-2"></i>{{ activity.activity_name }}
-        </h1>
-        <div class="d-flex gap-2">
-            <a href="{% url 'activities:edit' activity.id %}" class="btn btn-outline-primary btn-sm">Edit</a>
-            <a href="{% url 'activities:delete' activity.id %}" class="btn btn-outline-danger btn-sm">Delete</a>
-            <a href="{% url 'activities:list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
-        </div>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:farmer_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'activities:list' %}">Farm Activities</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ activity.activity_name }}</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-calendar2-check text-success me-2"></i>{{ activity.activity_name }}</h1>
     </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'activities:edit' activity.id %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-pencil me-1"></i>Edit
+        </a>
+        <a href="{% url 'activities:delete' activity.id %}" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-trash me-1"></i>Delete
+        </a>
+        <a href="{% url 'activities:list' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+    </div>
+</div>
+
+<div class="card sfp-card">
     <div class="card-body p-4">
-        <dl class="row mb-0">
+        <dl class="row mb-0 gy-2">
             <dt class="col-sm-4 text-muted">Crop</dt>
             <dd class="col-sm-8 fw-semibold">{{ activity.crop_name }}</dd>
             <dt class="col-sm-4 text-muted">Activity Type</dt>

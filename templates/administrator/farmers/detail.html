@@ -4,21 +4,32 @@
 {% block title %}Farmer Details | Smart Farmer Portal{% endblock %}
 
 {% block admin_content %}
-<div class="card sfp-card shadow-sm mb-4">
-    <div class="card-header sfp-card-header py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 fw-bold text-success mb-0">
-            <i class="bi bi-person-lines-fill me-2"></i>{{ farmer.full_name }}
-        </h1>
-        <div class="d-flex gap-2">
-            <form method="post" action="{% url 'administrator:farmer_toggle_status' farmer.id %}" class="d-inline">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button type="submit" class="btn btn-outline-{% if farmer.is_active %}warning{% else %}success{% endif %} btn-sm">
-                    {% if farmer.is_active %}Deactivate Account{% else %}Activate Account{% endif %}
-                </button>
-            </form>
-            <a href="{% url 'administrator:farmer_list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
-        </div>
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard:admin_dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'administrator:farmer_list' %}">Farmers</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ farmer.full_name }}</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title"><i class="bi bi-person-lines-fill text-success me-2"></i>{{ farmer.full_name }}</h1>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <form method="post" action="{% url 'administrator:farmer_toggle_status' farmer.id %}" class="d-inline">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="btn btn-outline-{% if farmer.is_active %}warning{% else %}success{% endif %} btn-sm">
+                {% if farmer.is_active %}Deactivate Account{% else %}Activate Account{% endif %}
+            </button>
+        </form>
+        <a href="{% url 'administrator:farmer_list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
+    </div>
+</div>
+
+<div class="card sfp-card mb-4">
+    <div class="card-header sfp-card-header">
+        <h2 class="sfp-card-title">Farmer Profile</h2>
     </div>
     <div class="card-body p-4">
         <div class="row g-3">
@@ -40,15 +51,15 @@
 </div>
 
 <!-- Farmer Crops (Read-Only Inspection) -->
-<div class="card sfp-card shadow-sm mb-4">
-    <div class="card-header sfp-card-header py-2">
-        <h2 class="h6 fw-bold text-success mb-0">Crops ({{ crops|length }})</h2>
+<div class="card sfp-card mb-4">
+    <div class="card-header sfp-card-header">
+        <h2 class="sfp-card-title">Crops ({{ crops|length }})</h2>
     </div>
     <div class="card-body p-0">
         {% if crops %}
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 small">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>Crop Name</th>
                             <th>Variety</th>
@@ -67,7 +78,7 @@
                                 <td>{{ c.cultivated_area }} {{ c.area_unit }}</td>
                                 <td>{{ c.season }}</td>
                                 <td>{{ c.sowing_date|date:"d M Y" }}</td>
-                                <td><span class="badge bg-success-subtle text-success text-capitalize">{{ c.status }}</span></td>
+                                <td><span class="badge badge-forest-soft text-capitalize">{{ c.status }}</span></td>
                                 <td class="text-end">
                                     <a href="{% url 'administrator:crop_detail' c.id %}" class="btn btn-outline-success btn-sm"><i class="bi bi-eye"></i></a>
                                 </td>
@@ -83,15 +94,15 @@
 </div>
 
 <!-- Farmer Activities (Read-Only Inspection) -->
-<div class="card sfp-card shadow-sm">
-    <div class="card-header sfp-card-header py-2">
-        <h2 class="h6 fw-bold text-success mb-0">Farming Activities ({{ activities|length }})</h2>
+<div class="card sfp-card">
+    <div class="card-header sfp-card-header">
+        <h2 class="sfp-card-title">Farming Activities ({{ activities|length }})</h2>
     </div>
     <div class="card-body p-0">
         {% if activities %}
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 small">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>Activity</th>
                             <th>Type</th>

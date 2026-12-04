@@ -4,128 +4,146 @@
 {% block title %}Administrator Dashboard | Smart Farmer Portal{% endblock %}
 
 {% block admin_content %}
-<!-- Welcome & Quick Actions -->
-<div class="card sfp-card shadow-sm mb-4">
-    <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-        <div>
-            <h1 class="h4 fw-bold text-success mb-1">
-                <span data-i18n="welcome">{% trans "Welcome" %}</span>, {{ current_user.full_name }}!
-            </h1>
-            <p class="text-muted mb-0 small">
-                {% trans "Portal Administrator" %} &bull; {{ current_user.email }}
-            </p>
-        </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="{% url 'administrator:farmer_list' %}" class="btn btn-success btn-sm">
-                <i class="bi bi-person-lines-fill me-1"></i>{% trans "Manage Farmers" %}
-            </a>
-            <a href="{% url 'administrator:officer_list' %}" class="btn btn-outline-success btn-sm">
-                <i class="bi bi-person-badge me-1"></i>{% trans "Manage Officers" %}
-            </a>
-            <a href="{% url 'administrator:crop_list' %}" class="btn btn-outline-success btn-sm">
-                <i class="bi bi-flower2 me-1"></i>{% trans "Manage Crops" %}
-            </a>
-            <a href="{% url 'administrator:activity_list' %}" class="btn btn-outline-success btn-sm">
-                <i class="bi bi-calendar-check me-1"></i>{% trans "Manage Activities" %}
-            </a>
-            <a href="{% url 'administrator:advisory_list' %}" class="btn btn-outline-success btn-sm">
-                <i class="bi bi-megaphone me-1"></i>{% trans "Manage Advisories" %}
-            </a>
-            <a href="{% url 'administrator:reports' %}" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-bar-chart-line me-1"></i>{% trans "View Reports" %}
-            </a>
-        </div>
+<!-- Page Header & Quick Actions -->
+<div class="sfp-page-header">
+    <div>
+        <nav aria-label="breadcrumb" class="sfp-breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            </ol>
+        </nav>
+        <h1 class="sfp-page-title">
+            <span data-i18n="welcome">{% trans "Welcome" %}</span>, {{ current_user.full_name }}!
+        </h1>
+        <p class="sfp-page-subtitle">
+            <i class="bi bi-shield-check text-success me-1"></i>{% trans "Portal Administrator" %} &bull; {{ current_user.email }}
+        </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'administrator:farmer_list' %}" class="btn btn-success btn-sm">
+            <i class="bi bi-person-lines-fill me-1"></i>{% trans "Manage Farmers" %}
+        </a>
+        <a href="{% url 'administrator:officer_list' %}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-person-badge me-1"></i>{% trans "Manage Officers" %}
+        </a>
+        <a href="{% url 'administrator:crop_list' %}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-flower2 me-1"></i>{% trans "Manage Crops" %}
+        </a>
+        <a href="{% url 'administrator:activity_list' %}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-calendar-check me-1"></i>{% trans "Manage Activities" %}
+        </a>
+        <a href="{% url 'administrator:advisory_list' %}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-megaphone me-1"></i>{% trans "Manage Advisories" %}
+        </a>
+        <a href="{% url 'administrator:reports' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-bar-chart-line me-1"></i>{% trans "View Reports" %}
+        </a>
     </div>
 </div>
 
-<!-- 6 Summary Cards -->
+<!-- 6 Summary KPI Cards -->
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-4">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Total Farmers" %}</span>
-                    <i class="bi bi-person-lines-fill text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-forest p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Total Farmers" %}</div>
+                    <div class="sfp-stat-value">{{ stats.total_farmers }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.total_farmers }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-person-lines-fill"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small">
+                <a href="{% url 'administrator:farmer_list' %}" class="text-decoration-none fw-medium">View farmers <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-4">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Total Agricultural Officers" %}</span>
-                    <i class="bi bi-person-badge text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-leaf p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Total Agricultural Officers" %}</div>
+                    <div class="sfp-stat-value">{{ stats.total_officers }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.total_officers }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-person-badge"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small">
+                <a href="{% url 'administrator:officer_list' %}" class="text-decoration-none fw-medium">Manage officers <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-4">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Total Crops" %}</span>
-                    <i class="bi bi-flower2 text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-gold p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Active Users" %}</div>
+                    <div class="sfp-stat-value">{{ stats.active_users }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.total_crops }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-people"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small">
+                <a href="{% url 'administrator:user_list' %}" class="text-decoration-none fw-medium">User directory <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-4">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Total Farm Activities" %}</span>
-                    <i class="bi bi-calendar-check text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-leaf p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Total Crops" %}</div>
+                    <div class="sfp-stat-value">{{ stats.total_crops }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.total_activities }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-flower2"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small">
+                <a href="{% url 'administrator:crop_list' %}" class="text-decoration-none fw-medium">Monitor crops <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-4">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Total Advisories" %}</span>
-                    <i class="bi bi-megaphone text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-gold p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Total Farm Activities" %}</div>
+                    <div class="sfp-stat-value">{{ stats.total_activities }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.total_advisories }}</div>
-                <div class="small text-muted mt-1">
-                    {{ stats.published_advisories }} published &bull; {{ stats.draft_advisories }} draft
-                </div>
+                <span class="sfp-stat-icon"><i class="bi bi-calendar-check"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small">
+                <a href="{% url 'administrator:activity_list' %}" class="text-decoration-none fw-medium">Monitor activities <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-4">
-        <div class="card sfp-card shadow-sm h-100 sfp-stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted small fw-semibold">{% trans "Active Users" %}</span>
-                    <i class="bi bi-people text-success fs-4"></i>
+        <div class="sfp-stat-card sfp-stat-forest p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="sfp-stat-label mb-1">{% trans "Total Advisories" %}</div>
+                    <div class="sfp-stat-value">{{ stats.total_advisories }}</div>
                 </div>
-                <div class="h3 fw-bold text-success mb-0">{{ stats.active_users }}</div>
+                <span class="sfp-stat-icon"><i class="bi bi-megaphone"></i></span>
+            </div>
+            <div class="mt-2 pt-2 border-top small text-muted">
+                {{ stats.published_advisories }} published &bull; {{ stats.draft_advisories }} draft
             </div>
         </div>
     </div>
 </div>
 
 <!-- Recent Records Grid -->
-<div class="row g-4 mb-4">
+<div class="row g-4">
     <!-- Recently Registered Farmers -->
     <div class="col-lg-6">
-        <div class="card sfp-card shadow-sm h-100">
-            <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
-                <h2 class="h6 fw-bold text-success mb-0">{% trans "Recently Registered Farmers" %}</h2>
-                <a href="{% url 'administrator:farmer_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none">View All</a>
+        <div class="card sfp-card h-100">
+            <div class="card-header sfp-card-header d-flex justify-content-between align-items-center">
+                <h2 class="sfp-card-title"><i class="bi bi-person-lines-fill text-success me-2"></i>{% trans "Recently Registered Farmers" %}</h2>
+                <a href="{% url 'administrator:farmer_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none fw-semibold">View All</a>
             </div>
             <div class="card-body p-0">
                 {% if recent_farmers %}
                     <div class="list-group list-group-flush">
                         {% for f in recent_farmers %}
                             <a href="{% url 'administrator:farmer_detail' f.id %}" class="list-group-item list-group-item-action">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
                                     <div>
                                         <div class="fw-semibold">{{ f.full_name }}</div>
                                         <div class="small text-muted">{{ f.village|default:"-" }}, {{ f.district|default:"-" }}</div>
@@ -138,7 +156,10 @@
                         {% endfor %}
                     </div>
                 {% else %}
-                    <div class="p-4 text-center text-muted small">No registered farmers yet.</div>
+                    <div class="sfp-empty-state">
+                        <div class="sfp-empty-icon"><i class="bi bi-person-lines-fill"></i></div>
+                        <div class="text-muted small">No registered farmers yet.</div>
+                    </div>
                 {% endif %}
             </div>
         </div>
@@ -146,28 +167,31 @@
 
     <!-- Recently Added Crops -->
     <div class="col-lg-6">
-        <div class="card sfp-card shadow-sm h-100">
-            <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
-                <h2 class="h6 fw-bold text-success mb-0">{% trans "Recently Added Crops" %}</h2>
-                <a href="{% url 'administrator:crop_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none">View All</a>
+        <div class="card sfp-card h-100">
+            <div class="card-header sfp-card-header d-flex justify-content-between align-items-center">
+                <h2 class="sfp-card-title"><i class="bi bi-flower2 text-success me-2"></i>{% trans "Recently Added Crops" %}</h2>
+                <a href="{% url 'administrator:crop_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none fw-semibold">View All</a>
             </div>
             <div class="card-body p-0">
                 {% if recent_crops %}
                     <div class="list-group list-group-flush">
                         {% for c in recent_crops %}
                             <a href="{% url 'administrator:crop_detail' c.id %}" class="list-group-item list-group-item-action">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
                                     <div>
                                         <div class="fw-semibold">{{ c.crop_name }} ({{ c.variety }})</div>
                                         <div class="small text-muted">{{ c.farmer_name }} &bull; {{ c.cultivated_area }} {{ c.area_unit }}</div>
                                     </div>
-                                    <span class="badge bg-success-subtle text-success text-capitalize">{{ c.status }}</span>
+                                    <span class="badge badge-forest-soft text-capitalize">{{ c.status }}</span>
                                 </div>
                             </a>
                         {% endfor %}
                     </div>
                 {% else %}
-                    <div class="p-4 text-center text-muted small">No crop records yet.</div>
+                    <div class="sfp-empty-state">
+                        <div class="sfp-empty-icon"><i class="bi bi-flower2"></i></div>
+                        <div class="text-muted small">No crop records yet.</div>
+                    </div>
                 {% endif %}
             </div>
         </div>
@@ -175,28 +199,31 @@
 
     <!-- Recently Recorded Farming Activities -->
     <div class="col-lg-6">
-        <div class="card sfp-card shadow-sm h-100">
-            <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
-                <h2 class="h6 fw-bold text-success mb-0">{% trans "Recent Farming Activities" %}</h2>
-                <a href="{% url 'administrator:activity_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none">View All</a>
+        <div class="card sfp-card h-100">
+            <div class="card-header sfp-card-header d-flex justify-content-between align-items-center">
+                <h2 class="sfp-card-title"><i class="bi bi-calendar-check text-success me-2"></i>{% trans "Recent Farming Activities" %}</h2>
+                <a href="{% url 'administrator:activity_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none fw-semibold">View All</a>
             </div>
             <div class="card-body p-0">
                 {% if recent_activities %}
                     <div class="list-group list-group-flush">
                         {% for a in recent_activities %}
                             <a href="{% url 'administrator:activity_detail' a.id %}" class="list-group-item list-group-item-action">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
                                     <div>
                                         <div class="fw-semibold">{{ a.activity_name }}</div>
                                         <div class="small text-muted">{{ a.farmer_name }} &bull; {{ a.crop_name }}</div>
                                     </div>
-                                    <span class="small text-muted">{{ a.activity_date|date:"d M Y" }}</span>
+                                    <span class="badge badge-gold-soft">{{ a.activity_date|date:"d M Y" }}</span>
                                 </div>
                             </a>
                         {% endfor %}
                     </div>
                 {% else %}
-                    <div class="p-4 text-center text-muted small">No farming activities recorded yet.</div>
+                    <div class="sfp-empty-state">
+                        <div class="sfp-empty-icon"><i class="bi bi-calendar-check"></i></div>
+                        <div class="text-muted small">No farming activities recorded yet.</div>
+                    </div>
                 {% endif %}
             </div>
         </div>
@@ -204,22 +231,22 @@
 
     <!-- Recently Created Advisories -->
     <div class="col-lg-6">
-        <div class="card sfp-card shadow-sm h-100">
-            <div class="card-header sfp-card-header py-2 d-flex justify-content-between align-items-center">
-                <h2 class="h6 fw-bold text-success mb-0">{% trans "Recently Created Advisories" %}</h2>
-                <a href="{% url 'administrator:advisory_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none">View All</a>
+        <div class="card sfp-card h-100">
+            <div class="card-header sfp-card-header d-flex justify-content-between align-items-center">
+                <h2 class="sfp-card-title"><i class="bi bi-megaphone text-success me-2"></i>{% trans "Recently Created Advisories" %}</h2>
+                <a href="{% url 'administrator:advisory_list' %}" class="btn btn-link btn-sm text-success p-0 text-decoration-none fw-semibold">View All</a>
             </div>
             <div class="card-body p-0">
                 {% if recent_advisories %}
                     <div class="list-group list-group-flush">
                         {% for adv in recent_advisories %}
                             <a href="{% url 'administrator:advisory_detail' adv.id %}" class="list-group-item list-group-item-action">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
                                     <div>
                                         <div class="fw-semibold">{{ adv.title }}</div>
                                         <div class="small text-muted">{{ adv.crop_name }} &bull; {{ adv.officer_name }}</div>
                                     </div>
-                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">
+                                    <span class="badge {% if adv.status == 'published' %}bg-success{% else %}badge-gold-soft{% endif %} text-capitalize">
                                         {{ adv.status }}
                                     </span>
                                 </div>
@@ -227,7 +254,10 @@
                         {% endfor %}
                     </div>
                 {% else %}
-                    <div class="p-4 text-center text-muted small">No advisories created yet.</div>
+                    <div class="sfp-empty-state">
+                        <div class="sfp-empty-icon"><i class="bi bi-megaphone"></i></div>
+                        <div class="text-muted small">No advisories created yet.</div>
+                    </div>
                 {% endif %}
             </div>
         </div>
